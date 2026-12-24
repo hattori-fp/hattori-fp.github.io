@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
 <style>
-:root{--bg:#F6F2EA;--card:#FFFFFF;--surface:#FBF8F2;--ink:#0B1424;--muted:#4F5B6E;--line:#E5DDCF;--navy:#0B1B33;--navy2:#16325C;--sky:#EAF1FF;--accent:#1D5BD8;--cyan:#5FD4F4;--gold:#F5B83D;--green:#0B8A5F;--green-soft:#E3F5EC;--purple:#6A3FB5;--purple-soft:#F1EBFB;
+:root{--bg:#F6F2EA;--card:#FFFFFF;--surface:#FBF8F2;--ink:#0B1424;--muted:#4F5B6E;--line:#E5DDCF;--navy:#0B1B33;--navy2:#16325C;--sky:#EAF1FF;--accent:#1D5BD8;--cyan:#5FD4F4;--gold:#F5B83D;--orange:#B4470E;--orange-soft:#FDEFE4;--purple:#6A3FB5;--purple-soft:#F1EBFB;
 --f-body:'Noto Sans JP','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif;--f-num:'Noto Sans JP','Hiragino Sans',sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -69,7 +69,7 @@ section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;count
 .ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .key{font-size:17px;font-weight:700;line-height:1.7;background:var(--sky);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;color:var(--navy)}
 .tg{font-size:12px;font-weight:700;border-radius:4px;padding:0 7px;line-height:1.7;white-space:nowrap;color:var(--accent);background:var(--sky);border:1px solid #C9D8F7}
-.tg.info{color:var(--green);background:var(--green-soft);border-color:#BFE6D3}
+.tg.info{color:var(--orange);background:var(--orange-soft);border-color:#F2CDB2}
 .tg.weekly{color:#0B6E86;background:#E2F4F8;border-color:#BDE3EC}
 .tg.extra{color:var(--purple);background:var(--purple-soft);border-color:#DCCDF3}
 
@@ -98,7 +98,7 @@ section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;count
 .mon .items{padding:12px}
 .items{display:flex;flex-direction:column;gap:10px}
 .it{display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:12px 12px 12px 10px}
-.it.info{border-left-color:var(--green)}
+.it.info{border-left-color:var(--orange)}
 .it.extra{border-left-color:var(--purple)}
 .it.weekly{border-left-color:#0E9BB8}
 .it .dt{text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--line);padding:4px 0;line-height:1.2}
@@ -114,7 +114,7 @@ section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;count
 /* 種類のボタン */
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cat{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);min-height:44px}
-.cat.info{border-top-color:var(--green)}
+.cat.info{border-top-color:var(--orange)}
 .cat.weekly{border-top-color:#0E9BB8}
 .cat.extra{border-top-color:var(--purple)}
 .cat .h{font-size:15px;font-weight:900;line-height:1.4;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
@@ -135,7 +135,7 @@ section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;count
 .mon .items{background:var(--surface)}
 .cat{border:1px solid #C9D8F7;border-top-width:1px;border-left:5px solid var(--accent);background:var(--sky)}
 .cat .h{color:var(--accent)}
-.cat.info{background:var(--green-soft);border-color:#BFE6D3;border-left-color:var(--green)}.cat.info .h{color:var(--green)}
+.cat.info{background:var(--orange-soft);border-color:#F2CDB2;border-left-color:var(--orange)}.cat.info .h{color:var(--orange)}
 .cat.weekly{background:#E2F4F8;border-color:#BDE3EC;border-left-color:#0E9BB8}.cat.weekly .h{color:#0B6E86}
 .cat.extra{background:var(--purple-soft);border-color:#DCCDF3;border-left-color:var(--purple)}.cat.extra .h{color:var(--purple)}
 .cat .n{align-self:flex-start;margin-top:4px;font-family:var(--f-num);font-size:12.5px;font-weight:800;background:#fff;border-radius:99px;padding:0 9px;color:var(--navy2)}
