@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>公式LINE 毎月の情報提供 11月号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#F2F5F9; --ink:#14202E; --muted:#4D5B6B; --line:#D5DDE7;
+  --blue:#1F5FD1; --blue-deep:#123E8C; --blue-soft:#E7EFFC;
+  --red:#C93A2E; --red-soft:#FBEDEB; --teal:#0F7F6B; --teal-soft:#E3F3EF;
+  --f:'Noto Sans JP','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.75;
+  font-feature-settings:"tnum" 1;text-spacing-trim:trim-start;word-break:auto-phrase;line-break:strict;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:600px;margin:0 auto;padding-block:0 72px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f);margin:0}
+p{margin:0}
+.nw{display:inline-block}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{display:flex;flex-direction:column;gap:16px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:14px 0 12px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.mlogo{font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.mlogo::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--blue)}
+.mno{font-size:12.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:1px 8px;white-space:nowrap}
+.theme{font-size:13px;font-weight:700;color:var(--blue);margin-top:8px}
+h1{font-size:28px;font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.lead{font-size:15px;color:var(--muted);line-height:1.8}
+.summary{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:16px 16px 6px;display:flex;flex-direction:column}
+.summary h2{font-size:14px;font-weight:700;color:var(--blue);padding-bottom:8px}
+.sumrow{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.65;font-weight:500;padding:12px 0;border-top:1px solid var(--line)}
+.sumrow i{font-style:normal;width:24px;height:24px;border-radius:4px;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.sumrow b{color:var(--blue-deep);font-weight:900}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.toc a{font-size:13px;text-decoration:none;padding:10px 12px;color:var(--ink);font-weight:700;line-height:1.5;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.toc a:nth-child(odd){border-right:1px solid var(--line)}
+.toc a.wide{grid-column:1 / -1;border-right:0}
+.toc a:last-child{border-bottom:0}
+.toc a:hover,.toc a:focus-visible{background:var(--blue-soft);outline:none}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.sh{border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sh h2{font-size:21px;font-weight:900;line-height:1.4}
+.key{font-size:16px;font-weight:700;line-height:1.65;color:var(--blue-deep)}
+.src{font-size:11.5px;color:var(--muted);line-height:1.6}
+.src a{color:var(--muted)}
+.txt{font-size:15.5px;line-height:1.8}
+.point{border-left:3px solid var(--blue);background:var(--surface);border-radius:0 6px 6px 0;padding:12px 14px;font-size:15px;line-height:1.75}
+.point b{color:var(--blue-deep)}
+.warn{border-left:3px solid var(--red);background:var(--red-soft);border-radius:0 6px 6px 0;padding:12px 14px;font-size:15px;line-height:1.75}
+.warn b{color:var(--red)}
+/* meters: the one bold element */
+.meters{border:1px solid var(--line);border-radius:8px;padding:4px 14px}
+.mt{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mt:last-child{border-bottom:0}
+.mt h3{font-size:15.5px;font-weight:700;line-height:1.45}
+.mt h3 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.bar{display:grid;grid-template-columns:44px 1fr 74px;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.bar .track{height:12px;background:var(--surface);border-radius:2px;overflow:hidden}
+.bar .fill{height:100%;background:#AEB9C6;border-radius:2px}
+.bar.after .fill{background:var(--blue)}
+.bar .v{text-align:right;font-weight:700;color:var(--muted);font-size:14px}
+.bar.after .v{color:var(--blue-deep);font-size:18px;font-weight:900}
+.bar.after{color:var(--blue-deep);font-weight:700}
+.mt .note{font-size:13px;color:var(--muted);line-height:1.65}
+.scale{font-size:11.5px;color:var(--muted);text-align:right;padding:8px 0 10px}
+.ex{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14.5px;line-height:1.75}
+.ex b{color:var(--blue-deep)}
+.dt{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:6px;padding:12px}
+.dt .d{font-weight:900;color:var(--red);border:1.5px solid var(--red);border-radius:4px;text-align:center;font-size:14px;line-height:1.35;padding:6px 2px}
+.dt .d small{display:block;font-size:11px;font-weight:700}
+.dt h3{font-size:16px;line-height:1.45}
+.dt p{font-size:14px;color:var(--muted);line-height:1.65;margin-top:2px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:s;border-left:2px solid var(--line);margin-left:11px}
+.steps li{position:relative;padding:4px 0 14px 22px;font-size:15px;line-height:1.65;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:-13px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two div{border-radius:6px;padding:12px;font-size:14px;line-height:1.65;border-top:3px solid}
+.two h3{font-size:15px;margin-bottom:4px}
+.two ul{margin:0;padding-left:1.1em}
+.two .g{background:var(--teal-soft);border-color:var(--teal)}.two .g h3{color:var(--teal)}
+.two .r{background:var(--red-soft);border-color:var(--red)}.two .r h3{color:var(--red)}
+.check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px}
+.check li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:11px 12px;font-size:15px;line-height:1.6;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";width:18px;height:18px;border:2px solid var(--blue);border-radius:3px;margin-top:3px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ways div{padding:10px 6px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.ways div+div{border-left:1px solid var(--line)}
+.ways b{display:block;font-size:16px;color:var(--blue-deep);margin-bottom:2px}
+.side{border-radius:0 6px 6px 0;padding:12px 14px;font-size:14.5px;line-height:1.75;border-left:3px solid}
+.side h3{font-size:16px;margin-bottom:4px}
+.side ul{margin:0;padding-left:1.1em}
+.side.lump{background:var(--red-soft);border-color:var(--red)}.side.lump h3{color:var(--red)}
+.side.ann{background:var(--teal-soft);border-color:var(--teal)}.side.ann h3{color:var(--teal)}
+.closing{background:var(--blue-deep);color:#fff;border-radius:8px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+.closing h2{font-size:18px}
+.closing p{font-size:15px;line-height:1.8}
+footer{font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+.totop{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;border-radius:4px;padding:8px 12px;z-index:5}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.srcs{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0;padding-left:1.2em}
+.srcs a{color:var(--muted)}
+.mini{font-size:13.5px;color:var(--muted);line-height:1.7}
+.ann-bars{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ann-bars h3{font-size:14.5px;font-weight:700}
+.ann-bars .bar{grid-template-columns:44px 1fr 86px}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:center}
+.cmp2 div{padding:12px 8px}
+.cmp2 div+div{border-left:1px solid var(--line);background:var(--blue-soft)}
+.cmp2 small{display:block;font-size:12.5px;color:var(--muted)}
+.cmp2 b{display:block;font-size:20px;font-weight:900;color:var(--muted)}
+.cmp2 div+div b{color:var(--blue-deep)}
+.tbl{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tbl.y td{width:50%;font-size:14px}
+.tbl.y td+td{border-left:1px solid var(--line)}
+.tbl.y thead th{width:50%;background:var(--blue-deep)}
+.tbl.y thead th+th{background:var(--teal);border-left:1px solid #fff}
+.tbl.y tr.lab th{width:auto;background:var(--surface);font-size:12.5px;color:var(--muted);padding:5px 8px;text-align:left}
+.tbl.x th{width:24%}
+.tbl.x thead th:first-child{width:24%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 8px;overflow-wrap:anywhere;vertical-align:top;text-align:left}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--surface);font-weight:700;width:30%;font-size:13.5px}
+.tbl thead th{background:var(--blue-deep);color:#fff;width:auto;text-align:center;font-size:14.5px}
+
+.tbl td.c{text-align:left}
+.tbl .ok{color:var(--teal);font-weight:700}
+.tbl .ng{color:var(--red);font-weight:700}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.flow li{position:relative;border:1px solid var(--line);border-radius:6px;padding:10px 12px 10px 48px;font-size:15px;font-weight:700;line-height:1.5}
+.flow li small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.flow li::before{content:counter(f);counter-increment:f;position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.flow{counter-reset:f}
+.flow li+li{margin-top:22px}
+.flow li+li::after{content:"";position:absolute;left:22px;top:-18px;border:7px solid transparent;border-top:9px solid var(--line)}
+@media (max-width:359px){.two{grid-template-columns:1fr}.mlogo{font-size:13px}}
+.sub{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.6}
+.msg{border:2px solid var(--blue-deep);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg .s{font-size:14px;color:var(--muted);line-height:1.7}
+.msg .m{font-size:17px;font-weight:700;line-height:1.7}
+.msg em{font-style:normal;font-size:20px;font-weight:900;color:var(--blue-deep);background:linear-gradient(transparent 62%,#CFE0FB 62%)}
+.pillars{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pl,.exitrow{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start;padding:14px}
+.pl+.pl{border-top:1px solid var(--line)}
+.pl p,.exitrow p{font-size:14.5px;line-height:1.75}
+.tag{display:flex;align-items:center;justify-content:center;height:30px;border-radius:4px;font-size:14px;font-weight:900;color:var(--blue-deep);background:var(--blue-soft)}
+.exitrow{position:relative;margin-top:14px;border:2px solid var(--blue-deep);border-radius:8px}
+.exitrow::before{content:"";position:absolute;left:50%;top:-12px;transform:translateX(-50%);border:9px solid transparent;border-top:10px solid var(--line);border-bottom:0}
+.exitrow .tag{background:var(--blue-deep);color:#fff}
+.exitrow a{color:var(--blue-deep);font-weight:700}
+@media (max-width:359px){.pl,.exitrow{grid-template-columns:1fr;gap:8px}.pl .tag,.exitrow .tag{width:84px}}
+@media (max-width:479px){.two{grid-template-columns:1fr}}
+
+/* 自然な改行（文節で折り返す） */
+p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
+
+/* 12月号と同じ見た目（2026-12-22） */
+:root{--bg:#F6F2EA;--card:#fff;--surface:#FBF8F2;--ink:#0B1424;--muted:#4F5B6E;--line:#E5DDCF;--navy:#0B1B33;--navy2:#16325C;--sky:#EAF1FF;--accent:#1D5BD8;--cyan:#5FD4F4;--gold:#F5B83D;--blue:#1D5BD8;--blue-deep:#16325C;--blue-soft:#EAF1FF;--red:#C8202E;--red-soft:#FDECEE;--teal:#0B8A5F;--teal-soft:#E3F5EC}
+.wrap{padding-block:16px 84px}header{gap:14px}
+.hero{border-radius:20px;padding:20px 18px 22px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140 0%,#0A162B 100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(11,27,51,.18)}
+.mast{border:0;margin:0;padding:0}.mlogo{color:var(--cyan);font-size:14px;letter-spacing:.04em}.mlogo::before{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.mno{color:#fff;border:0;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 10px;font-size:14px}
+.theme{align-self:flex-start;margin:0;color:var(--navy);background:var(--gold);border-radius:6px;padding:1px 10px;font-size:14px}
+h1{font-size:27px;line-height:1.42}.lead{font-size:16px;color:#D5E0F2}
+.summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;gap:14px;position:relative}
+.summary::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.summary h2{font-size:16px;font-weight:900;padding:0}.sumrow{border:0;padding:0;grid-template-columns:32px 1fr;line-height:1.7}
+.sumrow i{width:32px;height:28px;border-radius:8px;background:var(--navy);font-size:14px;margin-top:1px}
+.sumrow b{color:var(--navy2);background:linear-gradient(transparent 64%,rgba(29,91,216,.16) 64%)}
+.toc{border:0;border-radius:0;overflow:visible;gap:8px}.toc a,.toc a:nth-child(odd),.toc a:last-child{background:#fff;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.sh{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--accent)}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none;margin-left:auto}
+.ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key{font-size:18px;line-height:1.7;background:var(--sky);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;color:var(--navy)}
+.meters,.ann-bars,.dt,.check,.pillars,.flow li,.exitrow,.tbl,.cmp2,.msg{background:#fff;border-radius:14px}
+.tbl{overflow:hidden}.check{overflow:hidden}
+.point{border:0;background:var(--navy);color:#fff;border-radius:14px;padding:16px;font-size:16px;line-height:1.8}.point b{color:var(--gold)}
+.warn{border:1px solid #F6C9CE;border-radius:14px;padding:14px 16px;font-size:16px}
+.two div{border:1px solid;border-radius:14px;padding:14px;font-size:16px;line-height:1.7}.two .g{border-color:#BFE6D3}.two .r{border-color:#F6C9CE}.two h3{font-size:16px;font-weight:900}
+.mt h3,.dt h3,.ann-bars h3,.flow li{font-size:17px}.mt h3 small,.bar,.bar .v,.mt .note,.scale,.sub,.cmp2 small,.flow li small,.dt .d small,.tbl.y tr.lab th,.srcs,footer,.totop,.srcs a{font-size:14px}
+.mt h3 small,.mt .note,.mini,.sub,.flow li small{font-size:15px}
+.dt p,.check li,.pl p,.exitrow p,.closing p,.tbl,.tbl.y td,.tbl th,.tbl thead th,.msg .s,.tag{font-size:16px}
+.dt .d{font-size:16px;border-radius:10px}.dt{grid-template-columns:92px 1fr}
+.bar{grid-template-columns:46px 1fr 78px}.bar .track{height:8px;border-radius:99px;background:#EEE8DD}.bar .fill{border-radius:99px;background:#9FB3D6}
+.bar .fill[style*="AEB9C6"]{background:#9FB3D6!important}.bar .v[style]{font-size:15px!important}
+.tag{height:32px}.tbl.y thead th{background:var(--navy2)}
+.closing{border-radius:20px;padding:22px 18px;gap:12px;background:radial-gradient(110% 90% at 0% 100%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140,#0A162B)}.closing h2{font-size:20px}
+.totop{background:var(--navy);border:2px solid #fff;border-radius:99px;padding:8px 15px}
+.flow li+li::after{border-top-color:#C9BFAE}.exitrow::before{border-top-color:#C9BFAE}
+.prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:9;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%;transform:scaleX(0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.js .sh.rv::after{width:0;transition:width .7s cubic-bezier(.2,.7,.2,1) .25s}.js .sh.in::after{width:56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 折りたたみ（押すと開く） */
+.fold{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fold>summary{list-style:none;cursor:pointer;min-height:46px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;line-height:1.5;color:var(--accent)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.fold[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.fold>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.fold>.fin{padding:4px 14px 14px}
+.fold .why{border:0;padding:0;background:none}
+.fold .eim{border-top:0;padding-top:0;gap:12px}
+.eim .act b{color:var(--navy2)}
+.fe{border-radius:10px;margin-top:4px}
+.fs{background:transparent;border:0}
+.fs>summary{font-size:13px;font-weight:500;color:var(--muted);justify-content:flex-start;padding:0 2px;min-height:44px}
+.fs>summary::after{border-color:var(--muted);width:7px;height:7px;border-width:0 2px 2px 0}
+.fs>.fin{padding:0 2px 6px}
+.fs>summary{font-size:14px}
+
+.srcs{padding-left:1.2em}
+@media (max-width:360px){.key{font-size:16.5px}h1{font-size:25px}.mlogo{font-size:13px}.toc a{padding:9px 7px;font-size:14px;letter-spacing:-.03em}}
+</style></head>
+<body>
+<div class="wrap">
+<header id="top">
+  <div class="hero">
+  <div class="mast jw"><span class="mlogo"><span>公式LINE <span class="nw">毎月の<wbr>情報提供</span></span></span><span class="mno">2026年 11月号</span></div>
+  <p class="theme jw">年金と<wbr>老後のお金</p>
+  <h1>12月1日から変わる！<br>iDeCoの3つのポイント</h1>
+  <p class="lead jw">iDeCo<wbr>（個人型確定拠出年金）で、<span class="nw"><wbr>積み立てられる<wbr>金額と</span><span class="nw"><wbr>加入できる<wbr>年齢が</span><wbr>広がります。</p>
+  </div>
+  <div class="summary">
+    <h2 class="jw">今回の<wbr>ポイント</h2>
+    <div class="sumrow"><i>01</i><p class="jw">企業年金のない<wbr>会社員は、<wbr>掛金の<wbr>上限が<b class="nw"><wbr>月2.3万円→6.2万円</b>に。<br>自営業の<wbr>方は<b class="nw"><wbr>月7.5万円</b>になります。</p></div>
+    <div class="sumrow"><i>02</i><p class="jw">一定の<wbr>要件を<wbr>満たせば、<b class="nw"><wbr>70歳になるまで</b><wbr>掛金を<wbr>積み立てられるように<wbr>なります。</p></div>
+    <div class="sumrow"><i>03</i><p class="jw">掛金は<b><wbr>自動では<wbr>増えません</b>。<br><span class="nw">増やしたい方は</span><span class="nw"><wbr>手続きが<wbr>必要です。</span></p></div>
+  </div>
+  <nav class="toc" aria-label="目次">
+    <a href="#limit" class="jw">① 掛金の<wbr>上限</a>
+    <a href="#age" class="jw">② 70歳まで</a>
+    <a href="#proc" class="jw">③ 手続き</a>
+    <a href="#check" class="jw">④ 知っておきたい<wbr>点</a>
+    <a class="wide" href="#exit">⑤ 受け取り方（出口）も考えておこう</a>
+    <a class="wide" href="#balance">⑥ 貯める・増やす・守る、そして受け取る</a>
+  </nav>
+</header>
+
+<section id="limit">
+  <div class="sh"><h2 class="jw">① 掛金の<wbr>上限が<wbr>引き上げに</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/></svg></span></div>
+  <p class="key">12月分の掛金から変わります</p>
+  <p class="mini jw">1月の<wbr>口座引き落とし分からです。</p>
+  <div class="meters"><div class="mt"><h3 class="jw">会社員・公務員<small>勤務先に<wbr>企業年金がない<wbr>方</small></h3><div class="bar before"><span>改正前</span><span class="track"><span class="fill" style="display:block;width:30.7%"></span></span><span class="v">2.3万円</span></div><div class="bar after"><span>改正後</span><span class="track"><span class="fill" style="display:block;width:82.7%"></span></span><span class="v">6.2万円</span></div></div><div class="mt"><h3 class="jw">会社員・公務員<small>勤務先に<wbr>企業年金がある<wbr>方</small></h3><div class="bar before"><span>改正前</span><span class="track"><span class="fill" style="display:block;width:26.7%"></span></span><span class="v">2.0万円</span></div><div class="bar after"><span>改正後</span><span class="track"><span class="fill" style="display:block;width:82.7%"></span></span><span class="v">6.2万円</span></div><p class="note jw">企業年金と<wbr>合わせて<wbr>6.2万円。<wbr>企業年金の<wbr>掛金を<wbr>引いた<wbr>残りが<wbr>上限です。</p></div><div class="mt"><h3 class="jw">自営業・フリーランスの<wbr>方</h3><div class="bar before"><span>改正前</span><span class="track"><span class="fill" style="display:block;width:90.7%"></span></span><span class="v">6.8万円</span></div><div class="bar after"><span>改正後</span><span class="track"><span class="fill" style="display:block;width:100.0%"></span></span><span class="v">7.5万円</span></div><p class="note jw">国民年金基金・付加保険料と<wbr>合わせた<wbr>金額です。</p></div><div class="mt"><h3 class="jw">専業主婦<wbr>（主夫）の<wbr>方<small>会社員・公務員に<wbr>扶養されている<wbr>配偶者</small></h3><div class="bar before"><span>改正前</span><span class="track"><span class="fill" style="display:block;width:30.7%"></span></span><span class="v">2.3万円</span></div><div class="bar after"><span>改正後</span><span class="track"><span class="fill" style="display:block;width:30.7%;background:#AEB9C6"></span></span><span class="v" style="font-size:14px">変わらず</span></div></div><p class="scale jw">掛金の<wbr>上限<wbr>（月額）</p></div>
+  <div class="ann-bars"><h3 class="jw">年間にすると<small class="sub"><wbr>企業年金のない<wbr>会社員の<wbr>場合</small></h3><div class="bar before"><span>改正前</span><span class="track"><span class="fill" style="display:block;width:37.1%"></span></span><span class="v">27.6万円</span></div><div class="bar after"><span>改正後</span><span class="track"><span class="fill" style="display:block;width:100.0%"></span></span><span class="v">74.4万円</span></div></div>
+  <div class="point jw"><b>掛金は<wbr>全額が<wbr>所得控除</b><br>毎月<wbr>2万円なら、<span class="nw"><wbr>所得税20％・住民税10％の<wbr>方で</span><b class="nw"><wbr>年7.2万円</b>税金が<wbr>軽くなります。</div>
+</section>
+
+<section id="age">
+  <div class="sh"><h2 class="jw">② 70歳まで<wbr>積み立てられる</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+  <div class="cmp2"><div><small>これまで</small><b>65歳未満</b></div><div class="jw"><small>12月から</small><b><wbr>70歳未満</b></div></div>
+  <table class="tbl">
+    <tr><th>対象の方</th><td class="jw">・iDeCoに<wbr>加入している<wbr>方<br>・iDeCoの<wbr>資産を<wbr>運用している方<br>・企業年金の<wbr>資産を<span class="nw"><wbr>iDeCoに<wbr>移す方</span></td></tr>
+    <tr><th>あわせて<br>必要な条件</th><td class="jw">・老齢基礎年金や<wbr>iDeCoの<wbr>給付を<span class="nw"><wbr>受け取っていない</span><br>・企業型DCの<wbr>マッチング<wbr>拠出を<span class="nw">していない</span> など</td></tr>
+    <tr><th>経過措置</th><td class="jw"><span class="nw">60〜69歳で</span><span class="nw"><wbr>上の<wbr>条件に</span><span class="nw"><wbr>当てはまらない<wbr>方も、</span><span class="nw"><wbr>2029年11月末までは</span><span class="nw"><wbr>新しく<wbr>加入できます。</span></td></tr>
+  </table>
+</section>
+
+<section id="proc">
+  <div class="sh"><h2 class="jw">③ 掛金を<wbr>増やすには<wbr>手続きを</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span></div>
+  <div class="dt"><div class="d jw">12/1<small><wbr>（火）</small>〜<br>12/24<small><wbr>（木）</small></div><div><h3 class="jw">e-iDeCoの<wbr>手続き期間</h3><p class="jw">オンラインで<wbr>掛金を<wbr>変更できます。<span class="nw"><wbr>12月<wbr>分から</span><span class="nw"><wbr>増やしたい方は、</span><span class="nw">この<wbr>期間に<wbr>手続きを。</span></p></div></div>
+  <ol class="flow">
+    <li class="jw">加入している<wbr>金融機関に<wbr>確認<small>手続きの<wbr>方法・<wbr>e-iDeCoが<wbr>使えるか</small></li>
+    <li class="jw">勤務先の<wbr>企業年金を<wbr>確認<small>会社員・公務員の<wbr>方</small></li>
+    <li class="jw">金額を<wbr>決めて<wbr>届け出<small>家計と<wbr>相談して、<span class="nw"><wbr>無理のない<wbr>額に</span></small></li>
+  </ol>
+  <div class="warn jw"><b>手続きによっては、<span class="nw"><wbr>12月分に</span><span class="nw"><wbr>間に<wbr>合わないことも。</span></b><br>書面の<wbr>受付期間は<span class="nw"><wbr>金融機関ごとに</span><wbr>違うので、<wbr>早めに<wbr>確認しましょう。</div>
+</section>
+
+<section id="check">
+  <div class="sh"><h2 class="jw">④ 知っておきたい<wbr>点</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span></div>
+  <div class="two">
+    <div class="g"><h3 class="jw">うれしい<wbr>点</h3><ul><li class="jw">掛金は<wbr>全額が<wbr>所得控除</li><li class="jw">増えた<wbr>分に<wbr>税金がかからない</li><li class="jw">受け取るときも<span class="nw"><wbr>優遇あり</span></li></ul></div>
+    <div class="r"><h3 class="jw">注意したい<wbr>点</h3><ul><li class="jw">原則60歳まで<wbr>引き出せない</li><li class="jw">運用で<span class="nw"><wbr>受け取る<wbr>額が</span><wbr>変わる</li><li class="jw">税金を<wbr>払っていない<wbr>方は<wbr>節税効果なし</li></ul></div>
+  </div>
+  <ul class="check">
+    <li class="jw"><span>自分の<wbr>区分<wbr>（会社員・<wbr>自営業など）を<span class="nw"><wbr>確認した</span></span></li>
+    <li class="jw"><span>勤務先に<wbr>企業年金があるか<wbr>確認した</span></li>
+    <li class="jw"><span>いまの<wbr>掛金と、<wbr>新しい<wbr>上限を<wbr>比べてみた</span></li>
+    <li class="jw"><span>60歳まで<wbr>使わなくても<span class="nw"><wbr>困らない<wbr>金額か</span><span class="nw"><wbr>考えた</span></span></li>
+    <li class="jw"><span>増やすなら、<wbr>12月24日までに<span class="nw"><wbr>手続き方法を</span><span class="nw"><wbr>確認する</span></span></li>
+  </ul>
+</section>
+
+<section id="exit">
+  <div class="sh"><h2 class="jw">⑤ 受け取り方<wbr>（出口）も<br>考えておこう</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM4 8l3-4h10l3 4M15 13h2"/></svg></span></div>
+  <p class="key">積み立てるときと同じくらい、<br>「どう受け取るか」も大切です。</p>
+  <table class="tbl y">
+    <thead><tr><th>一時金</th><th>年金</th></tr></thead>
+    <tr class="lab"><th colspan="2">受け取り方</th></tr>
+    <tr><td>まとめて1回</td><td>5〜20年に分けて</td></tr>
+    <tr class="lab"><th colspan="2">良いところ</th></tr>
+    <tr><td><span class="ok">大きな出費に使える</span></td><td class="jw"><span class="ok">お給料のように<wbr>入り、<span class="nw"><wbr>老後の<wbr>土台に</span></span></td></tr>
+    <tr class="lab"><th colspan="2">税金</th></tr>
+    <tr><td class="jw">退職金と<wbr>時期が<wbr>近いと、<wbr>優遇が<wbr>小さくなることも<small class="sub"><wbr>iDeCoが<wbr>先で、<wbr>間が<span class="nw"><b><wbr>10年未満</b>の<wbr>場合</span></small></td><td class="jw">公的年金と<wbr>合わせて<span class="nw"><wbr>課税されることも</span></td></tr>
+    <tr class="lab"><th colspan="2">注意</th></tr>
+    <tr><td><span class="ng"><span class="nw">使ってしまい</span><span class="nw">やすい</span></span></td><td class="jw"><span class="ng">社会保険料・手数料が<span class="nw">かかることも</span></span></td></tr>
+  </table>
+  <p class="mini jw">一時金と<wbr>年金を<wbr>組み合わせる<span class="nw"><wbr>「併用」もできます。</span></p>
+  <div class="msg">
+    <p class="s jw">どれが<wbr>合うかは、<wbr>退職金や<span class="nw"><wbr>公的年金の<wbr>額、</span><span class="nw"><wbr>何歳まで<wbr>働くかで</span><wbr>変わります。</p>
+    <p class="m jw"><span class="nw">税金の損得だけでなく、</span><br><em>「老後の<wbr>暮らしを<span class="nw">どう<wbr>支えるか」</span></em><span class="nw">から<wbr>考えるのがおすすめです。</span></p>
+  </div>
+</section>
+
+<section id="balance">
+  <div class="sh"><h2 class="jw">⑥ 「貯める<wbr>・増やす・守る」<br>そして<wbr>「受け取る」</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/></svg></span></div>
+  <p class="key">iDeCoだけで考えず、<br>お金の全体のバランスで考えましょう。</p>
+  <div class="pillars">
+    <div class="pl"><span class="tag">貯める</span><p class="jw">毎月<wbr>コツコツ積み立てる。<br>iDeCoは<wbr>12月から<span class="nw"><wbr>積み立てられる<wbr>枠が</span><span class="nw"><wbr>広がります。</span></p></div>
+    <div class="pl"><span class="tag">増やす</span><p class="jw">時間をかけて<wbr>運用で<wbr>育てる。<br>iDeCoは<span class="nw"><wbr>増えた<wbr>分に</span><span class="nw"><wbr>税金がかかりません。</span></p></div>
+    <div class="pl"><span class="tag">守る</span><p class="jw">もしものときに<wbr>備える。<br>iDeCoのお金は<span class="nw"><wbr>原則60歳まで</span><span class="nw"><wbr>引き出せません。</span><span class="nw"><wbr>病気や<wbr>ケガなど、</span><span class="nw"><wbr>急な<wbr>出費への<wbr>備えは</span><span class="nw"><wbr>別に<wbr>用意しておきましょう。</span></p></div>
+  </div>
+  <div class="exitrow"><span class="tag">受け取る</span><p class="jw">最後は、<span class="nw"><wbr>老後の<wbr>暮らしを</span><span class="nw"><wbr>支える<wbr>形で<wbr>受け取る。</span><a href="#exit"><wbr>⑤ 受け取り方</a>のとおり、<wbr>出口まで<wbr>考えておくことが<wbr>大切です。</p></div>
+</section>
+
+<div class="closing">
+  <h2 class="jw">「自分の<wbr>場合は？」と<wbr>思ったら</h2>
+  <p class="jw">掛金や<wbr>受け取り方、<span class="nw">もしもの<wbr>備えは、</span>お仕事や<wbr>家族構成によって<wbr>変わります。<span class="nw"><wbr>気になることがあれば、</span><span class="nw">お気軽にご連絡ください。</span></p>
+</div>
+<footer>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><ul class="srcs">
+    <li><a href="https://www.mhlw.go.jp/web_magazine/column/20261020.html">厚生労働省「2026年12月からiDeCoがパワーアップ！制度改正の3つのポイント」</a></li>
+    <li><a href="https://www.mhlw.go.jp/content/12500000/001726959.pdf">厚生労働省「iDeCoの加入者、加入ご検討中の皆さまへ」</a></li>
+    <li><a href="https://www.mhlw.go.jp/content/12500000/001726957.pdf">厚生労働省「公務員の皆さまへ」（節税額の例）</a></li>
+    <li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2025/explanation/PDF/p0077-0136.pdf">財務省「令和7年度税制改正の解説」（退職所得課税の見直し）</a></li>
+    <li><a href="https://www.jp-bank.japanpost.jp/kojin/shisanunyou/kakutei/news/pdf/ideco_kaisei.pdf">運営管理機関の改正案内資料</a>（専業主婦（主夫）の上限）</li>
+  </ul></div></details>
+  <p style="margin-top:8px" class="jw">※公表資料<wbr>（2026年11月時点）をもとに<wbr>作成しています。<wbr>制度の<wbr>内容は<wbr>改正されることがあり、<wbr>個別の<wbr>状況によって<wbr>異なります。<wbr>情報提供を<wbr>目的としたもので、<wbr>特定の<wbr>商品の<wbr>勧誘を<wbr>目的とするものではありません。</p>
+</footer>
+</div>
+<a class="totop" href="#top">▲ 目次へ</a>
+<div class="prog" aria-hidden="true"><i></i></div>
+<script>
+(function(){
+  var d=document.documentElement,bar=document.querySelector('.prog i');
+  function p(){var h=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
+  addEventListener('scroll',p,{passive:true});addEventListener('resize',p);p();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('.summary .sumrow, .toc a, section > :not(.two):not(.check):not(.flow), .two > *, .check > li, .flow > li, .closing'));
+  d.classList.add('js');
+  els.forEach(function(e){e.classList.add('rv');});
+  var io=new IntersectionObserver(function(en){
+    var k=0;
+    en.forEach(function(x){
+      if(!x.isIntersecting)return;
+      x.target.style.transitionDelay=Math.min(k++,5)*80+'ms';
+      x.target.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  var reset=new IntersectionObserver(function(en){
+    en.forEach(function(x){
+      if(!x.isIntersecting&&x.boundingClientRect.top>=(x.rootBounds?x.rootBounds.bottom:innerHeight)){
+        x.target.style.transitionDelay='0ms';
+        x.target.classList.remove('in');
+      }
+    });
+  },{threshold:0});
+  els.forEach(function(e){io.observe(e);reset.observe(e);});
+})();
+</script>
+</body></html>

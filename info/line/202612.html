@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>公式LINE 毎月の情報提供 12月号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFFFF; --surface:#FBF8F2; --ink:#0B1424; --muted:#4F5B6E; --line:#E5DDCF;
+  --navy:#0B1B33; --navy2:#16325C; --sky:#EAF1FF;
+  --accent:#1D5BD8; --cyan:#5FD4F4; --gold:#F5B83D;
+  --red:#C8202E; --red-soft:#FDECEE; --green:#0B8A5F; --green-soft:#E3F5EC;
+  --f-body:'Noto Sans JP','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif;
+  --f-num:'Noto Sans JP','Hiragino Sans','Noto Sans CJK JP',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  word-break:auto-phrase;line-break:strict;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:600px;margin:0 auto;padding-block:16px 84px;display:flex;flex-direction:column;gap:40px;counter-reset:sec}
+h1,h2,h3{margin:0}
+p{margin:0}
+.nw{display:inline-block}
+.n{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+a{color:inherit}
+
+header{display:flex;flex-direction:column;gap:14px}
+.hero{border-radius:20px;padding:20px 18px 22px;color:#fff;
+  background:radial-gradient(110% 90% at 100% 0%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140 0%,#0A162B 100%);
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(11,27,51,.18)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mlogo{font-weight:700;font-size:13.5px;letter-spacing:.1em;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.mlogo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.mno{font-family:var(--f-num);font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--gold);border-radius:6px;padding:1px 10px}
+h1{font-size:27px;font-weight:900;line-height:1.42}
+.lead{font-size:14.5px;color:#C9D6EC;line-height:1.75}
+.dl{display:flex;flex-wrap:wrap;gap:6px}
+.dl span{font-size:13px;color:#C9D6EC;background:rgba(255,255,255,.1);border-radius:8px;padding:3px 10px}
+.dl b{color:#fff;font-weight:700;margin-left:5px;font-family:var(--f-num)}
+
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;position:relative;box-shadow:0 4px 14px rgba(11,27,51,.06)}
+.summary::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.summary h2{font-size:15px;font-weight:900;color:var(--accent)}
+.sumrow{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.7;font-weight:500}
+.sumrow i{font-style:normal;width:32px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-family:var(--f-num);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.sumrow b{color:var(--navy2);font-weight:900;background:linear-gradient(transparent 64%,rgba(29,91,216,.16) 64%)}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;counter-reset:toc}
+.toc a{counter-increment:toc;font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);font-weight:700;display:flex;flex-direction:column;line-height:1.4}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--f-num);font-size:12px;color:var(--accent);font-weight:700}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);background:var(--sky)}
+
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+section.num{counter-increment:sec}
+.sh{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--accent)}
+section.num .sh::before{content:counter(sec,decimal-leading-zero);font-family:var(--f-num);font-weight:800;font-size:16px;color:var(--accent)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.4}
+.key{font-size:16.5px;font-weight:700;line-height:1.7;background:var(--sky);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;color:var(--navy)}
+.txt{font-size:15.5px;line-height:1.8}
+.src{font-size:12px;color:var(--muted);line-height:1.7}
+.src a{color:var(--muted)}
+.cap{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+.days{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.day:last-child{border-bottom:none}
+.d{text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--line);padding:5px 0;line-height:1.2}
+.d b{display:block;font-family:var(--f-num);font-size:19px;font-weight:800;letter-spacing:-.01em}
+.d span{font-size:11.5px;color:var(--muted)}
+.day.hot .d{background:var(--red);border-color:var(--red);color:#fff}
+.day.hot .d span{color:#FFE3E5}
+.day.acc .d{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.acc .d span{color:#E3ECFF}
+.ev{font-size:16px;font-weight:700;line-height:1.5}
+.ev small{display:block;font-weight:400;font-size:14px;color:var(--muted);line-height:1.7;margin-top:4px}
+
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.75}
+.info h3{font-size:14px;font-weight:900;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.info h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.info ul{margin:0;padding-left:1.1em}
+.info b{color:var(--navy2)}
+
+.point{background:var(--navy);color:#fff;border-radius:14px;padding:16px;font-size:15.5px;font-weight:500;line-height:1.8}
+.point b.lb{display:inline-block;font-size:13px;font-weight:900;color:var(--navy);background:var(--gold);border-radius:5px;padding:0 8px;margin-bottom:6px}
+.warn{background:var(--red-soft);border:1px solid #F6C9CE;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.75}
+.warn b.lb{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--red);border-radius:5px;padding:0 8px;margin-bottom:6px}
+.warn strong{color:var(--red)}
+
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.calc h3{font-size:15px;font-weight:900}
+.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.formula span{background:var(--navy);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:8px 2px;line-height:1.4}
+.formula span.g{background:var(--accent)}
+.formula i{font-style:normal;color:var(--accent);font-weight:900;font-size:16px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14.5px;line-height:1.75}
+.ex .res{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 2px;font-family:var(--f-num);font-weight:800;color:var(--navy2);font-size:15px;flex-wrap:wrap}
+.ex .res b{font-size:24px;color:var(--accent)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two div{border-radius:14px;padding:12px;font-size:14px;line-height:1.65;border:1px solid var(--line);background:var(--card)}
+.two h3{font-size:14px;font-weight:900;margin-bottom:6px;display:inline-block;border-radius:5px;padding:0 8px}
+.two .g h3{color:#fff;background:var(--green)}
+.two .r h3{color:#fff;background:var(--red)}
+.two ul{margin:0;padding-left:1.1em}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .name{font-size:13px;letter-spacing:-.01em;font-weight:700;color:var(--muted);line-height:1.45}
+.tile .val{font-family:var(--f-num);font-size:22px;font-weight:800;line-height:1.35;color:var(--navy2);letter-spacing:-.01em}
+.tile .val small{font-family:var(--f-body);font-size:13px;font-weight:700;margin-left:2px}
+.tile .sub{font-size:13px;color:var(--muted);line-height:1.55}
+.tile.acc{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.tile.acc .val{color:var(--accent)}
+
+.check{list-style:none;margin:0;padding:2px 14px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;counter-reset:ck}
+.check li{counter-increment:ck;display:grid;grid-template-columns:30px 1fr 22px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6;font-weight:500}
+.check li:last-child{border-bottom:none}
+.check li::before{content:counter(ck,decimal-leading-zero);font-family:var(--f-num);font-weight:800;font-size:14px;color:var(--accent)}
+.check li::after{content:"";width:20px;height:20px;border:2px solid var(--accent);border-radius:6px}
+
+.closing{border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;color:#fff;
+  background:radial-gradient(110% 90% at 0% 100%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140,#0A162B)}
+.closing h2{font-size:20px;font-weight:900}
+.closing p{font-size:15.5px;color:#E6EDF8}
+footer{font-size:12px;color:var(--muted);line-height:1.75;border-top:1px solid var(--line);padding-top:14px}
+.totop{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:700;border-radius:99px;padding:9px 15px;box-shadow:0 6px 16px rgba(11,27,51,.28);z-index:5}
+
+/* visuals */
+.ico{width:34px;height:34px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none;align-self:center}
+.ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh .ico{margin-left:auto}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px}
+.tl h3{font-size:14px;font-weight:900;color:var(--navy2);margin-bottom:12px}
+.tlbar{position:relative;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.tlbar::before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 40%,var(--accent) 66%,var(--accent) 100%)}
+.tlbar div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tlbar i{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+.tlbar .b i{border-color:var(--accent)}
+.tlbar .m{font-family:var(--f-num);font-weight:800;font-size:15px}
+.tlbar small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tlbar .now i{background:var(--red);box-shadow:0 0 0 4px rgba(200,32,46,.18)}
+.stack{display:flex;flex-direction:column;gap:6px}
+.stbar{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;color:#fff;text-align:center}
+.stbar span{display:flex;align-items:center;justify-content:center;line-height:1.25}
+.stbar .a{flex:3;background:#8A97AB}
+.stbar .b{flex:10;background:var(--navy2)}
+.stbar .c{flex:2;background:var(--accent);box-shadow:inset 0 0 0 2px #fff}
+.stlab{display:flex;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4}
+.stlab span:nth-child(1){flex:3}.stlab span:nth-child(2){flex:10}.stlab span:nth-child(3){flex:2;color:var(--accent);font-weight:700}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.flow .q{background:var(--navy);color:#fff;font-weight:900;font-size:15px;border-radius:10px;padding:10px 14px;text-align:center;line-height:1.5;width:100%}
+.flow .arr{width:2px;height:14px;background:var(--line);position:relative}
+.flow .br{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.flow .br>div{border-radius:12px;padding:12px 10px;font-size:14px;line-height:1.6;text-align:center}
+.flow .br b{display:block;font-size:13px;font-weight:900;border-radius:99px;padding:1px 0;margin:0 auto 8px;width:64px;color:#fff}
+.flow .y{background:var(--red-soft);border:1px solid #F6C9CE}.flow .y b{background:var(--red)}
+.flow .n{background:var(--green-soft);border:1px solid #BFE6D3}.flow .n b{background:var(--green)}
+.flow .br strong{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* news cards & prep */
+.news{display:flex;flex-direction:column;gap:8px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.nc .when{align-self:flex-start;font-family:var(--f-num);font-size:12.5px;font-weight:800;color:#fff;background:var(--navy2);border-radius:6px;padding:1px 9px}
+.nc h4{margin:0;font-size:16px;font-weight:900;line-height:1.5}
+.nc .ok{align-self:flex-start;font-size:13.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:6px;padding:2px 10px}
+.nc .ok::before{content:"✓ "}
+.nc p{font-size:14px;color:var(--muted);line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;font-weight:700;color:var(--accent);background:var(--sky);border:1px solid #C9D8F7;border-radius:99px;padding:2px 12px}
+.prep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.prep h3{font-size:15px;font-weight:900}
+.prep .make{background:var(--navy);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:900;font-size:15.5px;line-height:1.5}
+.prep .make small{display:block;font-weight:500;font-size:12.5px;color:#C9D6EC}
+.prep .lbl{text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.prep .ways{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prep .ways div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:13.5px;line-height:1.6;text-align:center}
+.prep .ways b{display:block;font-size:15px;color:var(--accent);margin-bottom:2px}
+.prep .keep{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;color:var(--navy2);background:var(--sky);border-radius:10px;padding:8px 12px}
+.prep .keep b{font-family:var(--f-num);font-size:18px;color:var(--accent)}
+/* scroll reveal */
+.prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:9;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%;transform:scaleX(0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.js .sh.rv::after{width:0;transition:width .7s cubic-bezier(.2,.7,.2,1) .25s}
+.js .sh.in::after{width:56px}
+
+/* 自然な改行（文節で折り返す） */
+p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:360px){.tlbar{margin:0 -8px}.tlbar small{font-size:10.5px;letter-spacing:-.02em}.stlab{font-size:11px;letter-spacing:-.03em}.stlab span:nth-child(3){white-space:nowrap}.two h3{font-size:13px;padding:0 4px}.tile{padding:12px 10px}.tile .val{font-size:20px}.tile .val small{font-size:11.5px;margin-left:1px}}
+
+/* 文字を大きく・影なし（2026-12-22）。色は元のまま */
+/* 折りたたみ（押すと開く） */
+.fold{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fold>summary{list-style:none;cursor:pointer;min-height:46px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;line-height:1.5;color:var(--accent)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.fold[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.fold>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.fold>.fin{padding:4px 14px 14px}
+.fold .why{border:0;padding:0;background:none}
+.fold .eim{border-top:0;padding-top:0;gap:12px}
+.eim .act b{color:var(--navy2)}
+.fe{border-radius:10px;margin-top:4px}
+.fs{background:transparent;border:0}
+.fs>summary{font-size:13px;font-weight:500;color:var(--muted);justify-content:flex-start;padding:0 2px;min-height:44px}
+.fs>summary::after{border-color:var(--muted);width:7px;height:7px;border-width:0 2px 2px 0}
+.fs>.fin{padding:0 2px 6px}
+.fs>summary{font-size:14px}
+
+.summary,.totop{box-shadow:none}.totop{border:2px solid #fff}
+.lead,.txt,.ev small,.info,.point,.warn,.ex,.two div,.flow .br>div,.nc p,.check li,.closing p,.prep .ways div,.prep .keep,.formula span,.summary h2,.info h3,.calc h3,.tl h3,.prep h3,.two h3,.flow .q,.flow .br strong,.prep .ways b{font-size:16px}
+.cap,.tile .sub,.toc a{font-size:15px}.key{font-size:18px}.ev,.nc h4{font-size:17px}
+.mlogo,.mno,.tag,.dl span,.toc a::before,.src,footer,.d span,.point b.lb,.warn b.lb,.tile .name,.tile .val small,.totop,.tlbar small,.flow .br b,.nc .when,.nc .ok,.chips span,.prep .make small,.prep .lbl{font-size:14px}
+.ev small,.cap,.info,.two div,.nc p,.prep .ways div,.flow .br>div{line-height:1.7}
+.flow .br b{width:72px}.src,footer{line-height:1.7}.mlogo{letter-spacing:.04em}.mno{padding:3px 10px}
+.formula span{padding:8px 1px;letter-spacing:-.02em}
+.stt{font-size:14px;color:var(--muted);text-align:center}
+.stbar{height:10px;gap:2px;border-radius:5px}.stbar .c{box-shadow:none}
+.stl3{display:flex;justify-content:space-between;gap:6px;font-size:14px;line-height:1.45;color:var(--muted);text-align:center}
+.stl3 b{display:block;font-size:16px;font-weight:900}.stl3 .a b{color:#5F6E85}.stl3 .b b{color:var(--navy2)}.stl3 .c{color:var(--accent);font-weight:700}
+.two ul{padding-left:1em}.tlbar small{letter-spacing:-.05em}
+@media (max-width:360px){.key{font-size:16.5px}.tlbar small{font-size:14px;letter-spacing:-.04em}.two h3{font-size:14px}.formula span{font-size:14px}.mlogo{font-size:13px}.tile .val small{font-size:13px}.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="wrap">
+<header id="top">
+  <div class="hero">
+    <div class="mast jw"><span class="mlogo">公式LINE 毎月の<wbr>情報提供</span><span class="mno">2026 / 12月号</span></div>
+    <span class="tag">税金とお金</span>
+    <h1>年末までにチェック！<br>ふるさと納税と医療費控除</h1>
+    <p class="lead jw">どちらも<wbr>「1月〜12月」の<wbr>1年間で<wbr>区切られる<wbr>制度です。<wbr>年が<wbr>明けると<wbr>今年の<wbr>分は<wbr>間に合わないものがあるので、<span class="nw"><wbr>今のうちに</span><wbr>確認しておきましょう。</p>
+    <div class="dl jw"><span>寄付の<wbr>支払い<b><wbr>12/31まで</b></span><span><wbr>ワンストップ<wbr>特例<b>1/10必着</b></span><span>確定申告<b>2/16〜3/15</b></span></div>
+  </div>
+  <div class="summary">
+    <h2 class="jw">今回の<wbr>ポイント</h2>
+    <div class="sumrow"><i>01</i><p class="jw">ふるさと<wbr>納税は<b class="nw"><wbr>12月31日まで</b>に<wbr>支払いが<wbr>済んだ<wbr>分が<wbr>今年の<wbr>分。<wbr>ワンストップ<wbr>特例の<wbr>申請書は<b class="nw"><wbr>1月10日必着</b>です。</p></div>
+    <div class="sumrow"><i>02</i><p class="jw">医療費控除は、<wbr>1年間の<wbr>医療費が<b class="nw"><wbr>原則10万円</b>を<wbr>超えたときに<wbr>使えます。<wbr>家族の<wbr>分も<wbr>合算できるので、<wbr>領収書は<wbr>年内に<wbr>整理を。</p></div>
+    <div class="sumrow"><i>03</i><p class="jw">医療費控除などで<b><wbr>確定申告をすると、<wbr>ワンストップ<wbr>特例は<wbr>無効</b>に。<wbr>ふるさと<wbr>納税の<wbr>分も<wbr>申告書に<wbr>書きましょう。</p></div>
+  </div>
+  <nav class="toc" aria-label="目次">
+    <a href="#furusato" class="jw">ふるさと<wbr>納税<br>3つの<wbr>期限</a>
+    <a href="#iryo" class="jw">医療費控除の<br>しくみ</a>
+    <a href="#self" class="jw">薬局の<wbr>薬なら<br>セルフ<wbr>メディケーション<wbr>税制</a>
+    <a href="#check" class="jw">年末の<br>チェックリスト</a>
+  </nav>
+</header>
+
+<section id="furusato" class="num">
+  <div class="sh"><h2 class="jw">ふるさと<wbr>納税 3つの<wbr>期限</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8z"/></svg></span></div>
+  <p class="key">今年の分として扱われるのは、<br>12月31日までに支払いが済んだ寄付です。</p>
+<div class="tl"><h3 class="jw">これからの<wbr>流れ</h3><div class="tlbar">
+<div class="now jw"><i></i><span class="m">12/31</span><small>寄付の<br>支払い</small></div>
+<div class="jw"><i></i><span class="m">1/10</span><small>ワンストップ<br>特例 必着</small></div>
+<div class="b jw"><i></i><span class="m">2/16</span><small>確定申告<br>受付開始</small></div>
+<div class="b jw"><i></i><span class="m">3/15</span><small>確定申告<br>締め切り</small></div>
+</div></div>
+  <div class="days">
+    <div class="day hot"><div class="d"><b>12/31</b><span>木</span></div><p class="ev jw">寄付の<wbr>支払いの<wbr>締め切り<small>クレジットカードは<wbr>決済が<wbr>済んだ日、<wbr>銀行振込は<wbr>入金された<wbr>日で<wbr>判断されます。<wbr>年末ぎりぎりは<wbr>混み合うので、<wbr>早めが<wbr>安心です。</small></p></div>
+    <div class="day hot"><div class="d"><b>1/10</b><span>日・必着</span></div><p class="ev jw">ワンストップ<wbr>特例の<wbr>申請書<small>確定申告をしなくても<wbr>控除を<wbr>受けられる<wbr>手続きです。<span class="nw"><wbr>1月10日は</span><wbr>日曜日なので、<wbr>郵送なら<wbr>早めに<wbr>出しましょう。<wbr>締め切りの<wbr>扱いは<wbr>寄付先の<wbr>自治体ごとに<wbr>確認を。</small></p></div>
+    <div class="day acc"><div class="d"><b>2/16</b><span>〜3/15</span></div><p class="ev jw">確定申告<small>ワンストップ<wbr>特例を<wbr>使わない<wbr>人、<wbr>使えない<wbr>人はこちらで<wbr>手続きします。<wbr>受付は<span class="nw"><wbr>2027年2月16日<wbr>（火）</span>から<span class="nw"><wbr>3月15日<wbr>（月）</span>まで。<wbr>税金が<wbr>戻るだけの<wbr>申告は、<wbr>1月から<wbr>出せます。</small></p></div>
+  </div>
+  <div class="info"><h3 class="jw">ワンストップ<wbr>特例を<wbr>使えるのは</h3><ul><li class="jw">もともと<wbr>確定申告をしなくてよい<wbr>会社員や、<wbr>年金で<wbr>暮らす方など</li><li class="jw">1年間の<wbr>寄付先が<b><wbr>5自治体まで</b><wbr>（同じ<wbr>自治体に<wbr>何回寄付しても<wbr>1つと<wbr>数えます）</li></ul></div>
+  <div class="point jw"><b class="lb">上限額に<wbr>注意</b><br>自己負担が<wbr>2,000円で<wbr>済む寄付額には、<wbr>年収や<wbr>家族構成によって<wbr>上限があります。<wbr>上限を<wbr>超えた<wbr>分は、<wbr>税金が<wbr>軽くならず<wbr>自己負担になります。</div>
+  <div class="news">
+    <div class="nc"><span class="when">2026年10月〜</span><h4 class="jw">ふるさと<wbr>納税の<wbr>ルールが<wbr>一部<wbr>変更</h4><span class="ok">控除の計算・手続きは変わらず</span><p class="jw">変わったのは、<wbr>自治体側の<wbr>返礼品や<wbr>経費の<wbr>ルールです。<br>返礼品の<wbr>内容や<wbr>必要な<wbr>寄付額が<wbr>変わったものもあるので、<wbr>寄付の<wbr>前に<wbr>ページの<wbr>内容を<wbr>確認しましょう。</p></div>
+    <div class="nc"><span class="when">2027年の寄付〜</span><h4 class="jw">所得がかなり<wbr>高い方の<wbr>上限を<wbr>見直し</h4><span class="ok">今年（2026年）の寄付は影響なし</span><p class="jw">住民税から<wbr>差し引かれる<wbr>額の<wbr>上限が<wbr>見直されます<wbr>（2028年度の<wbr>住民税から）。</p></div>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.city.nagoya.jp/shisei/furusatonozei/1003647/1003648.html">名古屋市「ふるさと納税ワンストップ特例制度」（2026年5月27日更新）</a>、<a href="https://www.city.kitakyushu.lg.jp/kikaku/28500193.html">北九州市「ワンストップ特例申請に関するQ&amp;A」</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm">国税庁 タックスアンサー No.1155「ふるさと納税（寄附金控除）」</a>、<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_01.htm">財務省「令和8年度税制改正の大綱」</a>（ふるさと納税の上限見直し）、<a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/">国税庁「令和8年分 確定申告特集」</a>（2026年12月公開）</p></div></details>
+</section>
+
+<section id="iryo" class="num">
+  <div class="sh"><h2 class="jw">医療費控除のしくみ</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></div>
+  <p class="key">1年間（1月〜12月）に払った<br>医療費が多いと、<br>所得税と住民税が軽くなります。</p>
+  <div class="calc">
+    <h3 class="jw">控除される<wbr>金額の<wbr>計算</h3>
+    <div class="formula jw"><span>払った<br>医療費</span><i>−</i><span>保険などで<br>戻ったお金</span><i>−</i><span class="g">10万円<br>※</span></div>
+    <p class="cap jw">※その<wbr>年の<wbr>所得が<wbr>200万円未満の<wbr>方は<wbr>「所得の<wbr>5％」。<wbr>控除される<wbr>金額の<wbr>上限は<wbr>200万円です。</p>
+    <div class="ex"><b>例：</b>1年間の医療費が15万円で、入院給付金などで3万円が戻った場合
+      <div class="stack" style="margin-top:10px"><p class="stt">払った医療費 15万円</p><div class="stbar"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+      <div class="stl3"><span class="a"><b>3万円</b>戻った<br>お金</span><span class="b"><b>10万円</b>差し引く分</span><span class="c"><b>2万円</b>控除の<br>対象</span></div></div>
+      <div class="res jw"><span class="n">15万円 − 3万円 − 10万円 ＝</span><b class="n">2万円</b></div>
+      <p class="cap jw">この<wbr>2万円が<wbr>控除の<wbr>対象です。<br>実際に<wbr>軽くなる<wbr>税金は、<span class="nw"><wbr>2万円に<wbr>税率を</span>かけた<wbr>金額です。</p></div>
+  </div>
+  <div class="info"><h3 class="jw">家族の<wbr>分もまとめられます</h3>一緒に暮らしてお財布が同じ家族（配偶者や子ども、親など）の医療費は、まとめて計算できます。<span class="nw">所得の高い方が</span>まとめて申告するのが一般的です。</div>
+  <div class="two">
+    <div class="g"><h3 class="jw">対象になる<wbr>例</h3><ul><li class="jw">病院・歯医者の<wbr>診療代</li><li class="jw">治療のための<wbr>薬<wbr>（風邪薬など）</li><li>電車・バスの通院費</li><li class="jw">入院中の<wbr>部屋代・食事代</li></ul></div>
+    <div class="r"><h3 class="jw">対象にならない<wbr>例</h3><ul><li class="jw">タクシー代<wbr>（電車・バスが<wbr>使えない<wbr>場合を<wbr>除く）</li><li class="jw">自家用車の<wbr>ガソリン代・駐車場代</li><li class="jw">健康診断の<wbr>費用<wbr>（原則）</li><li class="jw">ビタミン剤など<wbr>予防のための<wbr>薬</li></ul></div>
+  </div>
+  <div class="prep">
+    <h3 class="jw">申告の<wbr>準備</h3>
+    <div class="make jw"><small>申告のときに<wbr>作るもの</small><wbr>医療費控除の<wbr>明細書</div>
+    <p class="lbl jw">↓ 記入を<wbr>楽にする<wbr>2つの<wbr>方法</p>
+    <div class="ways">
+      <div class="jw"><b>医療費通知</b>健康保険から<wbr>届く通知を<wbr>使えば<wbr>記入を<wbr>減らせます</div>
+      <div class="jw"><b>マイナ<wbr>ポータル連携</b>マイナンバー<wbr>カードで<wbr>医療費や<wbr>ふるさと<wbr>納税の<wbr>データを<wbr>自動入力</div>
+    </div>
+    <div class="keep jw">領収書は<wbr>申告後も<b><wbr>5年間</b>保管</div>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">国税庁 タックスアンサー No.1120「医療費を支払ったとき（医療費控除）」</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm">No.1122「医療費控除の対象となる医療費」</a></p></div></details>
+</section>
+
+<section id="self" class="num">
+  <div class="sh"><h2 class="jw">薬局の<wbr>薬なら<br>セルフ<wbr>メディケーション<wbr>税制</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 3h8v5H8zM12 11.5v6M9 14.5h6"/></svg></span></div>
+  <p class="key">医療費が10万円に届かなくても、<br>薬局で買った対象の薬が多い方はこちらも。</p>
+  <div class="tiles">
+    <div class="tile jw"><span class="name">医療費控除<br>&nbsp;</span><span class="val n">10万円<small>超の分</small></span><span class="sub">上限200万円<br>病院代・薬代など</span></div>
+    <div class="tile acc jw"><span class="name">セルフ<br>メディケーション<wbr>税制</span><span class="val n">1.2万円<small>超の分</small></span><span class="sub">上限8万8千円<br>レシートに<wbr>印のある<wbr>市販薬</span></div>
+  </div>
+  <div class="warn jw"><b class="lb">どちらか<wbr>一方だけ</b><br>セルフ<wbr>メディケーション<wbr>税制は、<wbr>健康診断や<wbr>予防接種などを<wbr>受けている<wbr>方が<wbr>対象です。<wbr>どちらが<wbr>得になるかは、<wbr>1年分の<wbr>金額を<wbr>見て<wbr>比べましょう。</div>
+  <div class="nc"><span class="when">2027年分（令和9年分）〜</span><h4 class="jw">対象になる<wbr>薬が<wbr>広がります</h4><div class="chips jw"><span>胃腸の<wbr>薬</span><span>生薬の<wbr>咳止め</span><span>一部の<wbr>検査薬など</span></div><p class="jw">制度自体も<wbr>延長されたので、<wbr>来年以降も<wbr>レシートの<wbr>保管がおすすめです。</p></div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm">国税庁 タックスアンサー No.1120</a>、<a href="https://www.mhlw.go.jp/content/10807000/001713567.pdf">厚生労働省「令和8年度税制改正 セルフメディケーション税制の見直し」資料</a>、<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_01.htm">財務省「令和8年度税制改正の大綱」</a></p></div></details>
+</section>
+
+<section>
+  <div class="sh"><h2 class="jw">見落としやすい<wbr>ポイント</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></span></div>
+  <div class="flow"><div class="q jw">医療費控除などで<br>確定申告をしますか？</div><div class="arr"></div>
+  <div class="br"><div class="y jw"><b>する</b><strong><wbr>ワンストップ<br>特例は<wbr>無効</strong>ふるさと<wbr>納税の分も<wbr>申告書に<wbr>書く</div>
+  <div class="n jw"><b>しない</b><strong><wbr>ワンストップ<br>特例で<wbr>OK</strong>申請書を<br>1月10日までに</div></div></div>
+  <div class="warn jw"><b class="lb">要注意</b><br><strong>確定申告をすると、<wbr>ワンストップ<wbr>特例は<wbr>無効になります。</strong><br>医療費控除のために<wbr>確定申告をする方は、<wbr>ワンストップ<wbr>特例を<wbr>申請していても、<span class="nw">ふるさと<wbr>納税の<wbr>分を</span><wbr>申告書に<wbr>書く<wbr>必要があります。<wbr>書き忘れると、<wbr>ふるさと<wbr>納税の<wbr>分の<wbr>税金が<wbr>軽くなりません。</div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm">国税庁 タックスアンサー No.1155「ふるさと納税（寄附金控除）」</a></p></div></details>
+</section>
+
+<section id="check" class="num">
+  <div class="sh"><h2 class="jw">年末の<wbr>チェックリスト</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span></div>
+  <ul class="check">
+    <li class="jw">今年のふるさと<wbr>納税の<wbr>上限額の<wbr>目安を<wbr>確認した</li>
+    <li class="jw">寄付の<wbr>支払いは<wbr>12月31日までに<wbr>済ませる</li>
+    <li class="jw">ワンストップ<wbr>特例の<wbr>申請書を<wbr>出した<wbr>（オンライン<wbr>申請もあります）</li>
+    <li class="jw">家族の<wbr>分も<wbr>含めて、<wbr>医療費の<wbr>領収書を<wbr>1つにまとめた</li>
+    <li class="jw">医療費控除と<wbr>セルフ<wbr>メディケーション<wbr>税制、<wbr>どちらが<wbr>合うか<wbr>金額を<wbr>見てみた</li>
+  </ul>
+</section>
+
+<div class="closing">
+  <h2 class="jw">「自分の<wbr>場合は？」と<wbr>思ったら</h2>
+  <p class="jw">上限額の<wbr>目安や、<wbr>確定申告が<wbr>必要かどうかは、<wbr>お仕事や<wbr>家族構成によって<wbr>変わります。<wbr>気になることがあれば、<wbr>お気軽にご連絡ください。</p>
+</div>
+
+<footer>※公的機関の公表資料（2026年12月時点）をもとに作成しています。制度の内容は改正されることがあり、個別の状況によって異なります。情報提供を目的としたもので、特定の商品の勧誘を目的とするものではありません。</footer>
+</div>
+<a class="totop" href="#top">▲ 目次へ</a>
+<div class="prog" aria-hidden="true"><i></i></div>
+<script>
+(function(){
+  var d=document.documentElement,bar=document.querySelector('.prog i');
+  function p(){var h=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
+  addEventListener('scroll',p,{passive:true});addEventListener('resize',p);p();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('.summary .sumrow, .toc a, section > :not(.tiles):not(.days):not(.two):not(.check):not(.news), .tiles > *, .days > *, .two > *, .check > li, .news > *, .closing'));
+  d.classList.add('js');
+  els.forEach(function(e){e.classList.add('rv');});
+  var io=new IntersectionObserver(function(en){
+    var k=0;
+    en.forEach(function(x){
+      if(!x.isIntersecting)return;
+      x.target.style.transitionDelay=Math.min(k++,5)*80+'ms';
+      x.target.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  var reset=new IntersectionObserver(function(en){
+    en.forEach(function(x){
+      if(!x.isIntersecting&&x.boundingClientRect.top>=(x.rootBounds?x.rootBounds.bottom:innerHeight)){
+        x.target.style.transitionDelay='0ms';
+        x.target.classList.remove('in');
+      }
+    });
+  },{threshold:0});
+  els.forEach(function(e){io.observe(e);reset.observe(e);});
+})();
+</script>
+</body></html>
+
+</body></html>

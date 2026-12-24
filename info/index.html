@@ -1,0 +1,312 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>マーケットとお金の情報まとめ</title>
+<meta name="description" content="週間・月間のマーケットレポートと、公式LINEで配信したお金の情報をまとめて読めます。">
+<meta property="og:title" content="マーケットとお金の情報まとめ">
+<meta property="og:description" content="週間・月間のマーケットレポートと、公式LINEで配信したお金の情報をまとめて読めます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--bg:#F6F2EA;--card:#FFFFFF;--surface:#FBF8F2;--ink:#0B1424;--muted:#4F5B6E;--line:#E5DDCF;--navy:#0B1B33;--navy2:#16325C;--sky:#EAF1FF;--accent:#1D5BD8;--cyan:#5FD4F4;--gold:#F5B83D;--green:#0B8A5F;--green-soft:#E3F5EC;--purple:#6A3FB5;--purple-soft:#F1EBFB;
+--f-body:'Noto Sans JP','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif;--f-num:'Noto Sans JP','Hiragino Sans',sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;word-break:auto-phrase;line-break:strict;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:600px;margin:0 auto;padding-block:16px 84px;display:flex;flex-direction:column;gap:40px;counter-reset:sec}
+h1,h2,h3,h4,p{margin:0}
+.nw{display:inline-block}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+
+<div class="wrap">
+<style>
+header{display:flex;flex-direction:column;gap:14px}
+.hero{border-radius:20px;padding:20px 18px 22px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140 0%,#0A162B 100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(11,27,51,.18)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mlogo{font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.mlogo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.mno{font-family:var(--f-num);font-size:13px;font-weight:700;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px;white-space:nowrap}
+h1{font-size:28px;font-weight:900;line-height:1.4}
+.lead{font-size:15px;color:#D5E0F2;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.stats div{background:#fff;border-radius:12px;padding:10px 4px;text-align:center;line-height:1.4}
+.stats b{display:block;font-family:var(--f-num);font-size:26px;font-weight:800;color:var(--accent)}
+.stats span{font-size:14px;font-weight:700;color:var(--navy)}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;position:relative}
+.summary::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.summary h2{font-size:15px;font-weight:900;color:var(--accent)}
+.sumrow{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.7;font-weight:500}
+.sumrow i{font-style:normal;width:32px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-family:var(--f-num);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.sumrow b{color:var(--navy2);font-weight:900;background:linear-gradient(transparent 64%,rgba(29,91,216,.16) 64%)}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:toc}
+.toc a{counter-increment:toc;font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;display:flex;flex-direction:column;line-height:1.35}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--f-num);font-size:12px;color:var(--accent)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);background:var(--sky);outline:none}
+</style>
+<header id="top">
+  <div class="hero">
+    <div class="mast"><span class="mno">記事一覧</span></div>
+    <h1><span class="nw">マーケットと</span><span class="nw">お金の情報を</span><br><span class="nw">まとめて読めます</span></h1>
+    <p class="lead"><span class="nw">LINEでお届けした記事と、</span><span class="nw">このサイトだけで読める</span><span class="nw">「週間マーケット」を、</span><span class="nw">月ごと・種類ごとに</span><span class="nw">いつでも読めます。</span></p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+
+
+<style>
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;counter-increment:sec}
+.sh{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--accent)}
+.sh::before{content:counter(sec,decimal-leading-zero);font-family:var(--f-num);font-weight:800;font-size:16px;color:var(--accent)}
+.sh h2{font-size:22px;font-weight:900;line-height:1.35}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none;margin-left:auto}
+.ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key{font-size:17px;font-weight:700;line-height:1.7;background:var(--sky);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;color:var(--navy)}
+.tg{font-size:12px;font-weight:700;border-radius:4px;padding:0 7px;line-height:1.7;white-space:nowrap;color:var(--accent);background:var(--sky);border:1px solid #C9D8F7}
+.tg.info{color:var(--green);background:var(--green-soft);border-color:#BFE6D3}
+.tg.weekly{color:#0B6E86;background:#E2F4F8;border-color:#BDE3EC}
+.tg.extra{color:var(--purple);background:var(--purple-soft);border-color:#DCCDF3}
+
+.ln{font-size:11.5px;font-weight:800;color:#fff;background:#07823B;border-radius:4px;padding:0 7px;line-height:1.75;white-space:nowrap}
+.sl{font-size:11.5px;font-weight:800;color:var(--navy2);background:var(--surface);border:1px solid #C9CFDA;border-radius:4px;padding:0 6px;line-height:1.6;white-space:nowrap}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.lgd div{display:flex;align-items:center;gap:6px}
+/* 月ごとのカード（カレンダー） */
+.mons{display:flex;flex-direction:column;gap:10px}
+.mon{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mon summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) 32px;align-items:center;gap:12px;padding:12px 14px}
+.mon summary::-webkit-details-marker{display:none}
+.mon .cal{border-radius:10px;overflow:hidden;border:1px solid var(--line);text-align:center;line-height:1.1;background:#fff}
+.mon .cal i{display:block;font-style:normal;font-family:var(--f-num);font-size:10.5px;font-weight:700;color:#fff;background:var(--accent);padding:2px 0}
+.mon .cal b{display:block;font-family:var(--f-num);font-size:22px;font-weight:800;color:var(--navy);padding:4px 0 1px}
+.mon .cal span{display:block;font-size:10.5px;color:var(--muted);padding-bottom:3px}
+.mon .tx{display:flex;flex-direction:column;gap:2px}
+.mon .tx strong{font-size:17px;font-weight:900;color:var(--navy);line-height:1.4}
+.mon .tx small{font-size:13px;color:var(--muted)}
+.mon .tx em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--accent);margin-left:6px}
+.mon .chev{width:30px;height:30px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.mon .chev svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mon[open] .chev{transform:rotate(180deg)}
+.mon[open] summary{border-bottom:1px solid var(--line);background:var(--surface)}
+.mon summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.mon .items{padding:12px}
+.items{display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:12px 12px 12px 10px}
+.it.info{border-left-color:var(--green)}
+.it.extra{border-left-color:var(--purple)}
+.it.weekly{border-left-color:#0E9BB8}
+.it .dt{text-align:center;border-radius:10px;background:var(--surface);border:1px solid var(--line);padding:4px 0;line-height:1.2}
+.it .dt b{display:block;font-family:var(--f-num);font-size:18px;font-weight:800;letter-spacing:-.02em}
+.it .dt span{font-size:11.5px;color:var(--muted)}
+.it .bd{display:flex;flex-direction:column;gap:3px}
+.it .tp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.it h4{font-size:16px;font-weight:900;line-height:1.5}
+.it p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.it>svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.it:hover,.it:focus-visible{border-color:var(--accent);background:#FDFCF9;outline:none}
+.it:focus-visible{box-shadow:0 0 0 3px rgba(29,91,216,.3)}
+/* 種類のボタン */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat{font:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);min-height:44px}
+.cat.info{border-top-color:var(--green)}
+.cat.weekly{border-top-color:#0E9BB8}
+.cat.extra{border-top-color:var(--purple)}
+.cat .h{font-size:15px;font-weight:900;line-height:1.4;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.cat .h b{font-family:var(--f-num);font-size:13px;font-weight:800;color:var(--muted)}
+.cat .when{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.cat[aria-expanded=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat[aria-expanded=true] .when,.cat[aria-expanded=true] .h b{color:#C9D6EC}
+.cat:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 見やすさ調整：色で区別 */
+.mon{border-color:#C9D8F7}
+.mon summary{background:var(--sky)}
+.mon[open] summary{background:var(--sky);border-bottom-color:#C9D8F7}
+.mon .chev{background:#fff}
+.mon.latest{border:2px solid var(--accent)}
+.mon.latest .cal i{background:var(--navy)}
+.mon .tx em{background:var(--accent);color:#fff;border-radius:99px;padding:1px 8px;vertical-align:2px}
+.mon .items{background:var(--surface)}
+.cat{border:1px solid #C9D8F7;border-top-width:1px;border-left:5px solid var(--accent);background:var(--sky)}
+.cat .h{color:var(--accent)}
+.cat.info{background:var(--green-soft);border-color:#BFE6D3;border-left-color:var(--green)}.cat.info .h{color:var(--green)}
+.cat.weekly{background:#E2F4F8;border-color:#BDE3EC;border-left-color:#0E9BB8}.cat.weekly .h{color:#0B6E86}
+.cat.extra{background:var(--purple-soft);border-color:#DCCDF3;border-left-color:var(--purple)}.cat.extra .h{color:var(--purple)}
+.cat .n{align-self:flex-start;margin-top:4px;font-family:var(--f-num);font-size:12.5px;font-weight:800;background:#fff;border-radius:99px;padding:0 9px;color:var(--navy2)}
+.cat[aria-expanded=true] .h{color:#fff}
+.cat[aria-expanded=true] .n{background:rgba(255,255,255,.16);color:#fff}
+.catp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.catp[hidden]{display:none}
+.catp .ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.catp .ph h3{font-size:16px;font-weight:900}
+.catp .ph button{font:inherit;font-size:13px;font-weight:700;color:var(--navy2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
+.nb{font-family:var(--f-num);font-size:11px;font-weight:800;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 8px;line-height:1.75;letter-spacing:.04em;white-space:nowrap}
+.empty{font-size:14.5px;color:var(--muted);text-align:center;padding:14px 0}
+@media (max-width:360px){
+.cat .h{font-size:14.5px}
+.it{grid-template-columns:48px minmax(0,1fr) 16px;gap:10px}
+}
+</style>
+<section id="list">
+  <div class="sh"><h2>月ごとに見る</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+  <div class="lgd"><div><span class="ln">LINEでお届け</span>公式LINEで配信</div><div><span class="sl">サイト限定</span>このサイトだけで公開</div></div>
+  <div id="items" class="mons"></div>
+</section>
+
+<section id="cats">
+  <div class="sh"><h2>種類から探す</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span></div>
+  <div class="cats" id="catg"></div>
+  <div class="catp" id="catp" hidden></div>
+</section>
+
+
+
+<style>
+.closing{border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;color:#fff;background:radial-gradient(110% 90% at 0% 100%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140,#0A162B)}
+.closing h2{font-size:20px}
+.closing p{font-size:15.5px;color:#E6EDF8;line-height:1.8}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask a,.ask div{background:#fff;color:var(--navy);border-radius:12px;padding:12px 10px;text-align:center;font-weight:900;font-size:15.5px;line-height:1.45;text-decoration:none;min-height:44px}
+.ask small{display:block;font-weight:700;font-size:12.5px;color:var(--accent)}
+.ask a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+.totop{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:99px;padding:9px 15px;border:2px solid #fff;z-index:5}
+.prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:9;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%;transform:scaleX(0)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .sh.rv::after{width:0;transition:width .7s cubic-bezier(.2,.7,.2,1) .25s}
+.js .sh.in::after{width:56px}
+@media (max-width:360px){
+.sumrow{grid-template-columns:28px 1fr;gap:8px;font-size:14.5px}
+.sumrow i{width:28px;height:26px;font-size:13px}
+.key{font-size:15.5px;padding:12px}
+.mlogo{font-size:13px;letter-spacing:.06em}
+.stats b{font-size:23px}
+.sc .when{font-size:18px}
+.it{grid-template-columns:48px minmax(0,1fr) 16px;gap:10px}
+.toc a{font-size:13px;padding:8px}
+}
+</style>
+<div class="closing">
+  <h2>「自分の場合は？」と思ったら</h2>
+  <p>記事を読んで気になったことは、<span class="nw">公式LINEのトークで</span><span class="nw">そのままお送りください。</span><span class="nw">オンラインでのご相談も</span><span class="nw">お受けしています。</span></p>
+  <div class="ask">
+    <a href="https://lin.ee/QaJyvNZ">LINEで質問<small>トーク画面へ戻る</small></a>
+    <a href="https://timerex.net/s/tyori.s1.ba_7953/7d081c16" target="_blank" rel="noopener">オンライン相談<small>ご予約はこちら</small></a>
+  </div>
+</div>
+<footer>掲載している内容は、それぞれの記事を作成した時点の情報です。<br>マーケットの数値は過去の実績で、将来の成果を約束するものではありません。</footer>
+</div>
+<a class="totop" href="#top">↑ 上へ</a>
+<style>
+.vw{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.vw[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.vbar button{font:inherit;font-size:14px;font-weight:700;color:var(--navy);background:#fff;border:0;border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer;flex:none}
+.vbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vbar span{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw iframe{flex:1;width:100%;border:0;background:var(--bg)}
+
+/* 文字を大きく（2026-12-22）。色は元のまま */
+.mno,.tg,.ln,.sl,.nb,.lgd,.mon .cal i,.mon .cal span,.mon .tx small,.mon .tx em,.it .dt span,.cat .h b,.cat .when,.cat .n,.catp .ph button,.ask small,footer,.totop{font-size:14px}
+.lead,.closing p,.ask a,.cat .h{font-size:16px}
+.it p,.empty{font-size:15px}.it .dt b{font-size:16.5px;letter-spacing:-.03em}.it{grid-template-columns:54px minmax(0,1fr) 16px;gap:9px}.it>svg{width:16px;height:16px}.it .tp{gap:4px}.it .tg,.it .ln,.it .sl,.it .nb{padding-left:5px;padding-right:5px}
+.mon .cal i{line-height:1.3;padding:1px 0}
+.lgd{gap:6px 14px}
+@media (max-width:360px){.stats b{font-size:23px}.cat .h{font-size:15px}.mon summary{gap:9px;padding:12px 10px}.mon .items{padding:9px}.it{grid-template-columns:48px minmax(0,1fr) 14px;gap:7px;padding:12px 6px}.it .dt b{font-size:15px}.cat{padding:10px 8px}}
+</style>
+<div class="vw" id="vw" hidden><div class="vbar"><button type="button" id="vback">← 一覧へ</button><span id="vtitle"></span></div><iframe id="vframe" title="記事"></iframe></div>
+
+<script>
+{
+// ── 記事データ（新しい記事はここに1行追加） ──
+const POSTS=[
+ // ▼新しい記事はこの下に1行追加（週間マーケットは f にファイルの場所を入れる）
+ {d:'2026-12-21',c:'weekly',t:'週間マーケット 12月21日号',s:'日経平均が5.1%上がった1週間と、米国の物価が山場の今週',f:'weekly/20261221.html',p:['日経平均＋5.1%、NASDAQ＋5.5%と上昇','日銀は1.50%へ利上げ。恐怖指数は17台へ','今週の山場は23日の米国の物価（PCE）']},
+ {d:'2026-12-14',c:'weekly',t:'週間マーケット 12月14日号',s:'日米とも下落した1週間と、日銀の決定が山場の今週',f:'weekly/20261214.html',p:['日経平均−4.0%、NYダウ−3.5%と日米とも下落','米国は利上げ。恐怖指数は26台へ','今週の山場は18日の日銀の決定']},
+ {d:'2026-12-07',c:'weekly',t:'週間マーケット 12月7日号',s:'日経平均が6万1千円台をつけた1週間と、米国の金利の会合',f:'weekly/20261207.html',p:['日経平均は1週間で＋2.1%。金曜に6万円割れ','米国株はほぼ横ばい。恐怖指数は一時18台','山場は9日の米国の金利の会合と10日の物価']},
+ {d:'2026-11-30',c:'weekly',t:'週間マーケット 11月30日号',s:'AI関連株が買い戻された1週間と、米国の雇用統計',f:'weekly/20261130.html',p:['NASDAQ＋6.7%、日経平均＋4.0%と買い戻し','恐怖指数は35.89→23.76に低下','今週の山場は4日の米国の雇用統計']},
+ {d:'2026-11-23',c:'weekly',t:'週間マーケット 11月23日号',s:'AI関連株を中心に世界的に下げた1週間と、米国の物価',f:'weekly/20261123.html',p:['NASDAQは1週間で−10.0%と大きく下落','恐怖指数は35.89と今年いちばんの高さ','今週の山場は25日の米国の物価（PCE）']},
+ {d:'2026-11-16',c:'weekly',t:'週間マーケット 11月16日号',s:'日経平均が6万円台を回復した1週間と、エヌビディアの決算',f:'weekly/20261116.html',p:['日経平均は1週間で＋6.5%、6万円台を回復','12月の米国の利上げはほぼ確実との見方','山場は17日のエヌビディアの決算']},
+ {d:'2026-11-09',c:'weekly',t:'週間マーケット 11月9日号',s:'日経平均が9.3%下げた1週間の理由と、米国の物価',f:'weekly/20261109.html',p:['日経平均は1週間で−9.3%','原因はAI株への不安と利上げの見方の強まり','今週の山場は10日の米国の物価の発表']},
+ {d:'2026-12-19',c:'info',t:'年末までにチェック！ふるさと納税と医療費控除',s:'12/31までの寄付と1/10必着の申請書、10万円が目安の医療費控除',f:'line/202612.html',p:['ふるさと納税は12月31日までに支払いが済んだ分が今年の分','医療費控除は1年間の医療費が原則10万円を超えたときに','確定申告をするとワンストップ特例は無効に']},
+ {d:'2026-12-07',c:'market',t:'月間マーケット 12月号',s:'11月のふり返りと12月の見込み。AI関連株の急落と、日米の金利の発表',f:'monthly/202612.html',p:['11月の日経平均は−5.1%。月末に6万円台を回復','恐怖指数は20日に35台まで上昇','山場は9日の米国の金利の発表と18日の日銀の決定']},
+ {d:'2026-11-28',c:'info',t:'12月1日から変わる！iDeCoの3つのポイント',s:'掛金の上限の引き上げ、70歳までの積み立て、必要な手続き',f:'line/202611.html',p:['企業年金のない会社員は上限が月2.3万円→6.2万円に','一定の要件を満たせば70歳になるまで積み立てられる','掛金は自動では増えないので手続きが必要']},
+ {d:'2026-11-09',c:'market',t:'月間マーケット 11月号',s:'10月のふり返りと11月の見込み。物価の高止まりとAI投資への警戒',f:'monthly/202611.html',p:['10月の日経平均は−5.2%','11月最初の週は日経平均が1週間で−9.3%','山場は日米の物価の発表と25日のエヌビディア決算']},
+ {d:'2026-11-07',c:'extra',t:'米国株マーケット情報 11月第1週',h:'<span class="nw">米国株マーケット</span><span class="nw">情報</span> <span class="nw">11月第1週</span>',s:'11/5の米国株の急落の理由と、6日の反発・雇用統計・今後の注目点',f:'extra/20261107.html'},
+];
+const CAT={weekly:['週間マーケット','weekly','週間'],market:['月間マーケット','','月間'],info:['お金の情報','info','お金'],extra:['臨時レポート','extra','臨時']};
+const WD='日月火水木金土';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ok=p=>pd(p.d)<=today;
+const list=POSTS.filter(ok).sort((a,b)=>pd(b.d)-pd(a.d));
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const md=s=>{const x=pd(s);return `${x.getMonth()+1}/${x.getDate()}`};
+const vid=p=>`#v-${p.c}-${p.d.replace(/-/g,'')}`;
+const href=p=>p.f?vid(p):esc(p.u);
+const isLine=p=>p.l!==undefined?!!p.l:p.c!=='weekly';
+const ln=p=>isLine(p)?'<span class="ln">LINEでお届け</span>':'<span class="sl">サイト限定</span>';
+const tgt=p=>p.f?'':' target="_blank" rel="noopener"';
+const tt=p=>p.h||esc(p.t).replace(/(\d+月\d+日号|\d+月号)/,'<span class="nw">$1</span>');
+const tag=c=>`<span class="tg ${CAT[c][1]}">${CAT[c][0]}</span>`;
+
+// 件数
+document.getElementById('stats').innerHTML=[['LINEでお届けした記事',list.filter(isLine).length],['サイト限定の記事',list.filter(p=>!isLine(p)).length]].map(([l,n])=>`<div><b>${n}</b><span>${l.replace(/(LINEで|お届けした|サイト限定の|記事)/g,'<span class="nw">$1</span>')}</span></div>`).join('');
+
+// 月ごと
+const chev='<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
+const isNew=p=>(today-pd(p.d))/864e5<7;
+const item=p=>{const x=pd(p.d);return `<a class="it ${CAT[p.c][1]}" href="${href(p)}"${tgt(p)}><div class="dt"><b>${md(p.d)}</b><span>${WD[x.getDay()]}曜</span></div><div class="bd"><div class="tp">${isNew(p)?'<span class="nb">NEW</span>':''}${tag(p.c)}${ln(p)}</div><h4>${tt(p)}</h4><p>${esc(p.s)}</p></div>${arrow}</a>`};
+const openM=new Set();
+const drawI=()=>{
+ const box=document.getElementById('items');
+ const g=[];list.forEach(p=>{const x=pd(p.d);const k=`${x.getFullYear()}年${x.getMonth()+1}月`;let e=g.find(y=>y.k===k);if(!e)g.push(e={k,a:[]});e.a.push(p)});
+ if(!openM.size&&g[0])openM.add(g[0].k);
+ box.innerHTML=g.map(({k,a},i)=>{const [y,m]=k.match(/\d+/g);return `<details class="mon rv${i===0?' latest':''}" data-k="${k}"${openM.has(k)?' open':''}><summary><span class="cal" aria-hidden="true"><i>${y}</i><b>${m}</b><span>月</span></span><span class="tx"><strong>${k}の記事${i===0?'<em>最新</em>':''}</strong><small>${a.length}本</small></span>${chev}</summary><div class="items">${a.map(item).join('')}</div></details>`}).join('');
+ box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?openM.add(d.dataset.k):openM.delete(d.dataset.k)}));
+};
+// 種類から探す
+const CM={market:'毎月第1月曜',info:'毎月第3土曜',weekly:'毎週月曜',extra:'大きな動きのとき'};
+const ORDER=['market','info','weekly','extra'];
+let curC=null;
+const catg=document.getElementById('catg'),catp=document.getElementById('catp');
+const drawC=()=>{
+ catg.innerHTML=ORDER.map(k=>`<button type="button" class="cat ${CAT[k][1]} rv" data-k="${k}" aria-expanded="${curC===k}" aria-controls="catp"><span class="h">${CAT[k][0]}</span><span class="when">${CM[k]}</span><span class="n">${list.filter(p=>p.c===k).length}本</span></button>`).join('');
+ if(!curC){catp.hidden=true;catp.innerHTML='';return}
+ const xs=list.filter(p=>p.c===curC);
+ catp.hidden=false;
+ catp.innerHTML=`<div class="ph"><h3>${CAT[curC][0]}の記事</h3><button type="button" id="catx">閉じる</button></div><div class="items">${xs.length?xs.map(item).join(''):'<p class="empty">この種類の記事はまだありません</p>'}</div>`;
+};
+catg.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;curC=curC===b.dataset.k?null:b.dataset.k;drawC();watch();if(curC)setTimeout(()=>catp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60)});
+catp.addEventListener('click',e=>{if(e.target.id==='catx'){curC=null;drawC();watch();document.getElementById('cats').scrollIntoView({block:'start'})}});
+
+// ページの中で開く記事（#v-種類-YYYYMMDD）
+const vw=document.getElementById('vw'),vf=document.getElementById('vframe');
+const route=()=>{const h=location.hash;const p=list.find(x=>x.f&&(h===vid(x)||(x.c==='weekly'&&h===`#w-${x.d.replace(/-/g,'')}`)));
+ if(p){document.getElementById('vtitle').textContent=p.t;if(vf.getAttribute('src')!==p.f)vf.setAttribute('src',p.f);vw.hidden=false;document.body.style.overflow='hidden'}
+ else{vw.hidden=true;document.body.style.overflow=''}};
+document.getElementById('vback').addEventListener('click',()=>{if(history.length>1&&(location.hash.startsWith('#v-')||location.hash.startsWith('#w-')))history.back();else location.hash='list';setTimeout(route,50)});
+addEventListener('hashchange',route);route();
+
+// スクロールの演出（上に戻ってから再び下へスクロールしても再生）
+document.documentElement.classList.add('js');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');else if(en.boundingClientRect.top>0)en.target.classList.remove('in')})},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+function watch(){document.querySelectorAll('.sh,.key,.summary,.toc,.closing,.lgd,.rv').forEach(el=>{el.classList.add('rv');if(io)io.observe(el);else el.classList.add('in')})}
+drawI();drawC();watch();
+const pg=document.getElementById('pg');
+const onS=()=>{const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body></html>
+
+</body></html>

@@ -1,0 +1,697 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.eim{border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.eim .lb{font-size:12px;font-weight:800;color:var(--muted)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;line-height:1.5;background:#E6ECF5;color:var(--navy2);white-space:nowrap}
+.chips2 span b{font-weight:900;margin-left:3px}
+.chips2 .r{background:var(--down-soft);color:var(--down)}
+.chips2 .g{background:var(--up-soft);color:var(--up)}
+.chips2 .y{background:#FFF1D6;color:#9A5B00}
+.chips2 .s{background:var(--sky);color:var(--accent)}
+.eim .why2{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.eim .why2 b{color:var(--navy2)}
+.eim .act{font-size:13px;line-height:1.6;color:var(--ink)}
+.eim .act i{display:inline-block;margin-bottom:3px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--navy2);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+/* 経済指標カード（前回・予想・結果のバー） */
+.ecos{display:flex;flex-direction:column;gap:10px}
+.eco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.eco .eh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.eco .ed{font-size:12px;color:var(--muted);font-weight:700}
+.eco .vd{margin-left:auto;font-size:12.5px;font-weight:800;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.eco .vd.same{color:var(--navy2);background:#E6ECF5}
+.eco .vd.hi{color:#9A5B00;background:#FFF1D6}
+.eco .vd.lo{color:#1D5BD8;background:#EAF1FF}
+.eco h4{margin:0;font-size:16.5px;font-weight:900;line-height:1.45}
+.eco h4 small{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:4px}
+.eco .ew{font-size:13px;color:var(--muted);line-height:1.6}
+.eb{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.er{display:grid;grid-template-columns:44px minmax(0,1fr) 80px;align-items:center;gap:8px;font-size:13px}
+.er>span{color:var(--muted);font-weight:700}
+.et{position:relative;height:14px;background:#EEE8DD;border-radius:99px}
+.et::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#16325C;border-radius:2px}
+.et.pos::after{left:0}
+.et i{position:absolute;top:0;bottom:0;border-radius:99px;background:#9FB4D6;transition:width .9s cubic-bezier(.2,.7,.2,1) .2s}
+.er.fc .et i{background:transparent;border:2px dashed #7F8DA3}
+.er.rs .et i{background:var(--accent)}
+.er.rs.neg .et i{background:var(--down)}
+.er b{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.er.rs b{font-size:16px;font-weight:800;color:var(--accent)}
+.er.rs.neg b{color:var(--down)}
+.er.rs>span{color:var(--ink)}
+.eco .em{font-size:13.5px;line-height:1.65;background:var(--surface);border-radius:8px;padding:8px 10px}
+.eco .em b{color:var(--navy2)}
+.et i.z{display:none}
+.js .ecos:not(.in) .et i{width:0!important}
+@media (max-width:360px){.er{grid-template-columns:40px minmax(0,1fr) 74px;gap:6px}.er.rs b{font-size:14.5px}}
+.eone{display:flex;align-items:baseline;gap:10px}
+.eone span{font-size:13px;font-weight:700;color:var(--ink)}
+.eone b{font-family:var(--f-num);font-size:26px;font-weight:800;color:var(--accent);line-height:1.2}
+.eone b.neg{color:var(--down)}
+
+/* 自然な改行（文節で折り返す） */
+p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
+</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>月間マーケット 12月号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFFFF; --surface:#FBF8F2; --ink:#0B1424; --muted:#4F5B6E; --line:#E5DDCF;
+  --navy:#0B1B33; --navy2:#16325C; --on-navy:#FFFFFF; --sky:#EAF1FF;
+  --accent:#1D5BD8; --cyan:#5FD4F4; --gold:#F5B83D;
+  --down:#C8202E; --down-soft:#FDECEE; --up:#0B8A5F; --up-soft:#E3F5EC;
+  --f-body:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  --f-num:'Noto Sans JP','Hiragino Sans',sans-serif;
+  color-scheme:light;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  word-break:auto-phrase;line-break:strict;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:600px;margin:0 auto;padding-block:16px 84px;display:flex;flex-direction:column;gap:40px;counter-reset:sec}
+h1,h2,h3{font-family:var(--f-body);margin:0}
+p{margin:0}
+.nw{display:inline-block}
+.n,.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+a{color:inherit}
+
+/* hero */
+header{display:flex;flex-direction:column;gap:14px}
+.hero{border-radius:20px;padding:20px 18px 22px;color:var(--on-navy);
+  background:radial-gradient(110% 90% at 100% 0%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140 0%,#0A162B 100%);
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(11,27,51,.18)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mlogo{font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.mlogo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.mno{font-family:var(--f-num);font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px}
+h1{font-size:28px;font-weight:900;line-height:1.4}
+.period{display:flex;flex-wrap:wrap;gap:6px}
+.period span{font-size:13px;color:#C9D6EC;background:rgba(255,255,255,.1);border-radius:8px;padding:3px 10px}
+.period b{color:#fff;font-weight:700;margin-left:5px;font-family:var(--f-num)}
+
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;position:relative;box-shadow:0 4px 14px rgba(11,27,51,.06)}
+.summary::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.summary h2{font-size:15px;font-weight:900;color:var(--accent)}
+.sumrow{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:16.5px;line-height:1.7;font-weight:500}
+.sumrow i{font-style:normal;width:32px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-family:var(--f-num);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.sumrow i::before{content:"0"}
+.sumrow b{color:var(--navy2);font-weight:900;background:linear-gradient(transparent 64%,rgba(29,91,216,.16) 64%)}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:toc}
+.toc a{counter-increment:toc;font-size:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-weight:700;display:flex;flex-direction:column;line-height:1.35}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--f-num);font-size:12px;color:var(--accent);font-weight:700}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);background:var(--sky)}
+
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;counter-increment:sec}
+.sh{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--accent)}
+.sh::before{content:counter(sec,decimal-leading-zero);font-family:var(--f-num);font-weight:800;font-size:16px;color:var(--accent)}
+.sh h2{font-size:22px;font-weight:900;line-height:1.35}
+.sh small{font-family:var(--f-num);font-size:13px;color:var(--muted);font-weight:500;margin-left:auto;white-space:nowrap}
+.key{font-size:17px;font-weight:700;line-height:1.7;background:var(--sky);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:12px 14px;color:var(--navy)}
+.src{font-size:12px;color:var(--muted);line-height:1.7}
+.src a{color:var(--muted)}
+.cap{font-size:14px;color:var(--muted);line-height:1.75}
+
+.grp{font-size:14px;font-weight:700;color:var(--navy2);margin-bottom:-6px;display:flex;align-items:center;gap:8px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tile .name{font-size:14.5px;font-weight:700}
+.badge{font-family:var(--f-num);font-size:14px;font-weight:700;border-radius:6px;padding:0 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge.dn{color:var(--down);background:var(--down-soft)}
+.badge.up{color:var(--up);background:var(--up-soft)}
+.badge.fl{color:var(--navy2);background:#E6ECF5;font-family:var(--f-body)}
+.tile .val{font-family:var(--f-num);font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
+.tile .val small{font-family:var(--f-body);font-size:14px;font-weight:700;margin-left:3px}
+.tile .prev{font-size:13px;color:var(--muted);font-family:var(--f-num)}
+.tile.wide{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:4px 12px}
+.tile.wide .l{display:flex;flex-direction:column;gap:3px}
+.tile.wide .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.tile .note{font-size:13px;color:var(--muted)}
+
+.bars{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:11px}
+.bars h3{font-size:15px}
+.bar{display:grid;grid-template-columns:78px 1fr 58px;align-items:center;gap:8px;font-size:14.5px}
+.track{height:12px;background:#EEE8DD;border-radius:99px;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--down);border-radius:99px}
+.fill.up{background:var(--up)}
+.bar b{text-align:right;color:var(--down);font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.bar b.up{color:var(--up)}
+
+.point{background:var(--navy);color:#fff;border-radius:14px;padding:16px;font-size:16px;font-weight:500;line-height:1.75}
+.point b{display:inline-block;font-size:13px;font-weight:900;color:var(--navy);background:var(--gold);border-radius:5px;padding:0 8px;margin-bottom:6px}
+
+/* past december table */
+.ptab{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.9fr);align-items:center;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:none}
+.prow>*{padding:10px 8px;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:15.5px;font-weight:700;white-space:nowrap}
+.prow>:first-child{text-align:left;font-family:var(--f-body);font-size:14.5px;padding-left:14px}
+.prow>:last-child{padding-right:14px}
+.prow small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.prow.head{background:var(--surface)}
+.prow.head>*{font-family:var(--f-body);font-size:12.5px;font-weight:700;color:var(--muted);padding-top:8px;padding-bottom:8px;white-space:normal;line-height:1.4}
+.prow .g{color:var(--up)}.prow .r{color:var(--down)}
+
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rate .k{font-size:14px;font-weight:700;color:var(--muted)}
+.rate .big{font-family:var(--f-num);font-weight:800;font-size:23px;color:var(--accent);line-height:1.4}
+.rate p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.fx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fx h3{font-size:16px}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.chain span{background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;border-radius:8px;padding:7px 2px;line-height:1.4}
+.chain i{font-style:normal;color:var(--accent);font-weight:900;font-size:13px}
+.fxrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fxrow div{border-radius:10px;padding:8px 10px;text-align:center;font-size:14px;font-weight:700;line-height:1.5;background:var(--surface);border:1px solid var(--line)}
+.fxrow b{display:block;font-size:18px}
+.fxrow .a b{color:var(--down)}
+.fxrow .c b{color:var(--accent)}
+.mine{font-size:14px;color:var(--muted);line-height:1.75}
+
+.days{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.day{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.day:last-child{border-bottom:none}
+.d{text-align:center;border-radius:9px;background:var(--surface);border:1px solid var(--line);padding:4px 0;line-height:1.2}
+.d b{display:block;font-family:var(--f-num);font-size:20px;font-weight:800}
+.d span{font-size:12px;color:var(--muted)}
+.day.hot .d{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.hot .d span{color:#E3ECFF}
+.ev{font-size:16px;font-weight:700;line-height:1.5}
+.ev small{display:block;font-weight:400;font-size:14px;color:var(--muted);line-height:1.65;margin-top:3px}
+.pill{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--gold);color:var(--navy);margin-left:4px;vertical-align:2px;font-weight:900}
+
+.mx{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{border-radius:10px;padding:8px 6px;text-align:center;font-weight:900;font-size:15px;line-height:1.45}
+.mx .h.g{background:var(--up);color:#fff}
+.mx .h.r{background:var(--down);color:#fff}
+.mx .h small{display:block;font-weight:500;font-size:12.5px}
+.mx .lab{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.mx .c{border-radius:10px;padding:10px 8px;text-align:center;line-height:1.5;font-weight:500}
+.mx .c b{display:block;font-size:16px;font-weight:900;white-space:nowrap}
+.mx .c.g{background:var(--up-soft)}.mx .c.g b{color:var(--up)}
+.mx .c.r{background:var(--down-soft)}.mx .c.r b{color:var(--down)}
+.mx .c.nv{background:var(--sky)}.mx .c.nv b{color:var(--accent)}
+
+.closing{border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;color:#fff;
+  background:radial-gradient(110% 90% at 0% 100%,#22508F 0%,transparent 62%),linear-gradient(160deg,#0D2140,#0A162B)}
+.closing h2{font-size:20px;color:#fff}
+.closing p{font-size:16px;color:#E6EDF8}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask div{background:#fff;color:var(--navy);border-radius:12px;padding:12px 10px;text-align:center;font-weight:900;font-size:16px;line-height:1.45}
+.ask small{display:block;font-weight:700;font-size:13px;color:var(--accent)}
+.yr{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;margin-top:6px;display:flex;flex-direction:column;gap:10px}
+.yr h3{font-size:18px;font-weight:900;color:var(--gold)}
+
+.totop{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:99px;padding:9px 15px;box-shadow:0 6px 16px rgba(11,27,51,.28);z-index:5}
+.totop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.split{display:flex;flex-direction:column;gap:10px}
+.fork{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fork h3{font-size:16.5px}
+.fork .mx{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr)}
+.fork .mx .c b{font-size:15px}
+.fork .mx .c{padding:10px 4px}
+.fork h3 span{display:inline-block;font-size:13px;background:var(--navy);color:#fff;border-radius:6px;padding:0 8px;margin-right:6px;vertical-align:2px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two div{border-radius:10px;padding:10px;font-size:14px;line-height:1.6;text-align:center}
+.two b{display:block;font-size:15.5px;margin-bottom:2px}
+.two .g{background:var(--up-soft)}.two .g b{color:var(--up)}
+.two .r{background:var(--down-soft)}.two .r b{color:var(--down)}
+.two .nv{background:var(--sky)}.two .nv b{color:var(--accent)}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.why h3{font-size:16.5px;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.why h3 i{flex:none;white-space:nowrap;margin-top:2px;font-style:normal;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;color:#fff}
+.why h3 i.u{background:var(--up)}.why h3 i.d{background:var(--down)}.why h3 i.n{background:var(--navy)}
+.why ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.75}
+.why li::marker{color:var(--accent)}
+.why li b{font-weight:800;color:var(--navy2)}
+.why .cap{margin-top:2px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .k{display:block;font-size:13.5px;color:var(--ink);font-weight:700;line-height:1.5}
+.kpi .cty{display:table;margin-bottom:4px}
+.kpi .v{font-family:var(--f-num);font-size:20px;font-weight:800;line-height:1.45}
+.kpi .v.dn{color:var(--down)}.kpi .v.up{color:var(--up)}
+.kpi p{font-size:13px;color:var(--muted);line-height:1.55}
+.cty{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px;color:var(--accent);background:var(--sky);border:1px solid #C9D8F7}
+.why h4{font-size:15px;margin:4px 0 0;color:var(--accent)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--navy2);font-size:15px;font-weight:900;margin-top:8px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+/* icons */
+.ico{width:34px;height:34px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none;margin-left:auto}
+.sh small + .ico{margin-left:0}
+.ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* VIX chart */
+.vixc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.vixc h3{font-size:15px}
+.vplot{position:relative;height:170px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch;border-bottom:1px solid var(--line);padding-top:24px}
+.vin{position:absolute;left:0;right:0;bottom:0;top:24px}
+.vline{position:absolute;left:0;right:0;border-top:2px dashed #7F8DA3;z-index:2}
+.vcol{position:relative;height:100%}
+.vcol i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:38px;border-radius:6px 6px 0 0;background:#9FB4D6;transition:height .9s cubic-bezier(.2,.7,.2,1) .2s}
+.vcol b{position:absolute;left:0;right:0;text-align:center;font-family:var(--f-num);font-size:12.5px;font-weight:800;color:var(--navy2);white-space:nowrap;line-height:1.2;transition:opacity .4s ease .8s}
+.vcol.hi i{background:var(--down)}.vcol.hi b{color:var(--down)}
+.vcol.lo i{background:var(--accent)}
+.vcol.end i{background:var(--navy2)}
+.vleg{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.vleg::before{content:"";width:22px;border-top:2px dashed #7F8DA3}
+.vlab{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:-4px}
+.vlab span b{display:block;font-family:var(--f-num);color:var(--ink);font-size:13px}
+.js .vixc:not(.in) .vcol i{height:0!important}
+.js .vixc:not(.in) .vcol b{opacity:0}
+/* event cards */
+.evs{display:flex;flex-direction:column;gap:8px}
+.evc{background:var(--card);border:1px solid var(--line);border-left:5px solid #9FB4D6;border-radius:12px;padding:12px 12px 12px 10px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}
+.evc.dn{border-left-color:var(--down)}
+.evc.up{border-left-color:var(--up)}
+.evc .dt{text-align:center;border-radius:9px;background:var(--surface);border:1px solid var(--line);padding:3px 0;line-height:1.2}
+.evc .dt b{display:block;font-family:var(--f-num);font-size:18px;font-weight:800;letter-spacing:-.02em}
+.evc .dt span{font-size:11.5px;color:var(--muted)}
+.evc .bd{display:flex;flex-direction:column;gap:4px;min-width:0}
+.evc .tp{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.evc .tags{display:flex;gap:4px;flex-wrap:wrap}
+.tg{font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;line-height:1.6;color:var(--accent);background:var(--sky);border:1px solid #C9D8F7;white-space:nowrap}
+.tg.us{color:#6A3FB5;background:#F1EBFB;border-color:#DCCDF3}
+.mv{font-family:var(--f-num);font-size:13px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.mv small{font-family:var(--f-body);font-size:11px;font-weight:700;margin-right:3px;opacity:.85}
+.mv.dn{color:var(--down);background:var(--down-soft)}
+.mv.up{color:var(--up);background:var(--up-soft)}
+.mv.fl{color:var(--navy2);background:#E6ECF5}
+.evc h4{margin:0;font-size:16px;font-weight:900;line-height:1.45}
+.evc.up h4{color:var(--up)}
+.evc p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.evc .sub{display:flex;gap:4px;flex-wrap:wrap}
+/* timeline */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px 14px}
+.tl h3{font-size:14px;font-weight:900;color:var(--navy2);margin-bottom:12px;padding-left:4px}
+.tlbar{position:relative;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.tlbar::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:4px;border-radius:4px;background:var(--accent)}
+.tlbar div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tlbar i{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+.tlbar .m{font-family:var(--f-num);font-weight:800;font-size:15px;line-height:1.3}
+.tlbar small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tlbar .hot i{border-color:var(--down);background:var(--down);box-shadow:0 0 0 4px rgba(200,32,46,.18)}
+.tlbar .hot small{color:var(--down);font-weight:700}
+/* small phones */
+@media (max-width:360px){
+.tile{padding:12px 10px}
+.tile .top{gap:4px}
+.tile .name{font-size:13.5px}
+.badge{font-size:12.5px;padding:0 5px}
+.tile .val{font-size:22px}
+.tile .prev{font-size:12px;white-space:nowrap}
+.mlogo{font-size:13px;letter-spacing:.06em}
+.mno{font-size:12px;padding:3px 9px}
+.summary{padding:16px 12px}
+.sumrow{grid-template-columns:28px 1fr;gap:8px;font-size:14px}
+.sumrow i{width:28px;height:26px;font-size:13px}
+.key{font-size:15.5px;padding:12px}
+.evc p{font-size:13px}
+.sh h2{font-size:19px}
+.sh small{display:none}
+.why{padding:14px 12px}
+.why h3{font-size:15.5px}
+.why ul{font-size:14px}
+.kpi{padding:9px 8px}
+.kpi .k{font-size:12.5px}
+.kpi .v{font-size:17px;white-space:nowrap}
+.kpi p{font-size:12px}
+.prow>*{padding:10px 5px;font-size:13.5px}
+.prow>:first-child{padding-left:10px;font-size:13px}
+.prow>:last-child{padding-right:10px}
+}
+/* charts: thin bars and lines */
+.fchart svg rect{transform-box:fill-box;transform-origin:center;transform:scaleX(.6)}
+.fchart svg polyline{stroke-width:1.6}
+.fchart svg circle{transform-box:fill-box;transform-origin:center;transform:scale(.75)}
+/* scroll reveal */
+.prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:9;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));transform-origin:0 50%;transform:scaleX(0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.js .sh.rv::after{width:0;transition:width .7s cubic-bezier(.2,.7,.2,1) .25s}
+.js .sh.in::after{width:56px}
+.fill{transition:width 1s cubic-bezier(.2,.7,.2,1) .25s}
+.js .bars:not(.in) .fill{width:0!important}
+/* 折りたたみ（押すと開く） */
+.fold{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fold>summary{list-style:none;cursor:pointer;min-height:46px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;line-height:1.5;color:var(--accent)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.fold[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.fold>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.fold>.fin{padding:4px 14px 14px}
+.fold .why{border:0;padding:0;background:none}
+.fold .eim{border-top:0;padding-top:0;gap:12px}
+.eim .act b{color:var(--navy2)}
+.fe{border-radius:10px;margin-top:4px}
+.fs{background:transparent;border:0}
+.fs>summary{font-size:13px;font-weight:500;color:var(--muted);justify-content:flex-start;padding:0 2px;min-height:44px}
+.fs>summary::after{border-color:var(--muted);width:7px;height:7px;border-width:0 2px 2px 0}
+.fs>.fin{padding:0 2px 6px}
+
+/* 文字を大きく（2026-12-22）。色は元のまま */
+.cap,.toc a,.tile .name,.rate .k,.er,.mx,.flow .br>div,.fxrow div,.chain span,.summary h2,.bars h3,.vixc h3,.wk h3,.tl h3,.grp,.mx .h,.mx .c b,.flow .br strong,.evc p,.eco .ew,.ev small,.mine,.rate p,.why ul,.bar,.eim .act,.fold>summary{font-size:16px}
+.cap{font-size:15px}
+.evc p,.eco .ew,.eco .em,.eim .act,.ev small,.mine,.rate p,.why ul{line-height:1.7}
+.eco .em{font-size:16.5px}
+.key{font-size:18px}.evc h4{font-size:17px}.eco h4{font-size:17px}
+.src,footer,.period span,.mno,.toc a::before,.sh small,.tile .prev,.tile .note,.vleg,.vlab,.vlab span b,.wkgrid .hd span,.wkgrid .rl,.chip,.evc .dt span,.tg,.mv,.mv small,.d span,.pill,.cty,.point b,.why h3 i,.eim .lb,.eim .act i,.eco .ed,.eco .vd,.eco h4 small,.er b,.ask small,.fork h3 span,.mx .h small,.flow .q small,.flow .br b,.tlbar small,.vcol b,.totop,.fs>summary{font-size:14px}
+.chips2 span{font-size:15px}
+.src,footer{line-height:1.7}.tlbar small{line-height:1.5}
+.flow .br b{width:auto;padding:2px 8px}
+.bar{grid-template-columns:84px 1fr 62px}
+.er{grid-template-columns:48px minmax(0,1fr) 84px}.er.rs b{font-size:17px}
+/* 講演の図：円高＝青、円安＝赤にそろえる */
+.flow .fb{background:var(--sky);border-color:#C9D8F7}.flow .fb b{background:var(--accent)}
+.flow .fa{background:var(--down-soft);border-color:#F6C9CE}.flow .fa b{background:var(--down)}
+.vcol.end b{left:50%;right:auto;transform:translateX(-50%);background:#fff;padding:0 3px;margin-bottom:2px}
+@media (max-width:360px){.key{font-size:16.5px}.chip,.vcol b,.vlab{font-size:12px}.wkgrid{grid-template-columns:38px repeat(5,minmax(0,1fr))}.sumrow{font-size:16px}.tile .prev{white-space:normal}.fold>summary{font-size:15px}}
+/* 影をなくし、線だけにする */
+.hero,.summary,.totop{box-shadow:none}
+.totop{border:2px solid #fff}
+/* PCなど広い画面でもグラフの線・棒・文字を細く保つ */
+.fchart svg polyline,.fchart svg line{vector-effect:non-scaling-stroke}
+@media (min-width:520px){
+.fchart svg rect:not(.band){transform:scaleX(.27)}
+.fchart svg circle{transform:scale(.5)}
+.fchart svg text{font-size:9px}
+}
+
+.two>div,.kpi p,.prow>:first-child{font-size:16px}
+.prow small,.prow.head>*,.kpi .cty,.eone span{font-size:14px}
+*,*::before,*::after{box-sizing:border-box}
+.fchart svg rect{transform:scaleX(.42)}
+@media (min-width:520px){.fchart svg rect:not(.band){transform:scaleX(.27)}}
+.track{height:8px}.et{height:8px}.et::after{top:-4px;bottom:-4px}.er.fc .et i{border-width:1.5px}
+.vcol i{max-width:20px}.vcol b{left:50%;right:auto;transform:translateX(-50%);background:#fff;padding:0 2px;z-index:3;margin-bottom:2px}
+.vlab span{white-space:nowrap;font-size:13px}
+@media (max-width:360px){.prow>:first-child{font-size:14px}}
+
+/* 折りたたみは出典だけ（2026-12-22） */
+.hero{box-shadow:0 10px 26px rgba(11,27,51,.18)}
+.toc a{font-size:15px;padding-left:9px;padding-right:6px}
+.eim .act+.act{margin-top:2px}
+</style></head><body>
+
+<div class="wrap">
+<header id="top">
+  <div class="hero">
+  <div class="mast jw"><span class="mlogo">月間マーケット</span><span class="mno">2026年12月号</span></div>
+  <h1><span class="nw">11月のふり返りと</span><span class="nw">12月の見込み</span></h1>
+  <div class="period jw"><span>ふり返り<b>11/1〜11/30</b></span><span>直近<b>12/1〜12/4</b></span><span>予定<b>12/7〜12/31</b></span></div>
+  </div>
+  <div class="summary">
+    <h2 class="jw">今月の<wbr>ポイント</h2>
+    <div class="sumrow"><i>1</i><div class="jw">11月の<wbr>日経平均は<b class="n"><wbr>−5.1%</b>。<br>AI関連株の<wbr>急落で<wbr>20日に<br>5万6千円台まで<wbr>下げ、<br>月末に<wbr>6万円台を<wbr>回復</div></div>
+    <div class="sumrow"><i>2</i><div class="jw">投資家の<wbr>不安の<wbr>大きさを<wbr>表す<br>恐怖指数は<wbr>20日に<b class="n"><wbr>35台</b>まで<wbr>上昇。<br>米国は<wbr>12月の<b><wbr>利上げがほぼ確実</b><br>との<wbr>見方です</div></div>
+    <div class="sumrow"><i>3</i><div class="jw">今月の<wbr>山場は<b><wbr>9日<wbr>（米国）の<br>金利の<wbr>発表</b>と、<b><wbr>18日の<wbr>日銀の<wbr>決定</b></div></div>
+  </div>
+  <nav class="toc" aria-label="目次">
+    <a href="#november" class="jw">11月の<wbr>数字</a><a href="#nov-events" class="jw">11月の<wbr>動き</a><a href="#recent" class="jw">12月の<wbr>直近</a><a href="#rates" class="jw">金利と<wbr>為替</a><a href="#schedule" class="jw">今月の<wbr>予定</a><a href="#outlook" class="jw">今月の<wbr>見込み</a>
+  </nav>
+</header>
+
+<section id="november">
+  <div class="sh"><h2 class="jw">11月の<wbr>数字</h2><small>11/1〜11/30</small><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/></svg></span></div>
+  <p class="key">日本も米国も下落。<br>AI関連株の多い日経平均と<br>NASDAQの下げが目立ちました。</p>
+
+  <div class="grp">日本株</div>
+  <div class="tiles">
+    <div class="tile"><div class="top"><span class="name">日経平均</span><span class="badge dn">▼5.1%</span></div><div class="val">60,070<small>円</small></div><div class="prev jw">10月末 63,290円</div></div>
+    <div class="tile"><div class="top"><span class="name">TOPIX</span><span class="badge dn">▼2.2%</span></div><div class="val">3,878</div><div class="prev jw">10月末 3,965</div></div>
+  </div>
+  <div class="fchart" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;margin-top:10px"><h3 style="font-size:15.5px;margin:0" class="jw">日本株　週ごとの<wbr>騰落率</h3><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:6px 0 8px"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1D5BD8;vertical-align:-1px;margin-right:4px"></i>日経平均</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D4900A;vertical-align:-1px;margin-right:4px"></i>TOPIX</span></div><svg viewBox="-14 0 334 244" role="img" style="width:100%;height:auto;display:block"><line x1="30" x2="320" y1="168.0" y2="168.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="171.5" font-size="12" fill="#6B7280" text-anchor="end">−12%</text><line x1="30" x2="320" y1="138.0" y2="138.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="141.5" font-size="12" fill="#6B7280" text-anchor="end">−8%</text><line x1="30" x2="320" y1="108.0" y2="108.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="111.5" font-size="12" fill="#6B7280" text-anchor="end">−4%</text><line x1="30" x2="320" y1="78.0" y2="78.0" stroke="#16325C" stroke-width="1.5"/><text x="27" y="81.5" font-size="12" fill="#6B7280" text-anchor="end">0</text><line x1="30" x2="320" y1="48.0" y2="48.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="51.5" font-size="12" fill="#6B7280" text-anchor="end">+4%</text><line x1="30" x2="320" y1="18.0" y2="18.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="21.5" font-size="12" fill="#6B7280" text-anchor="end">+8%</text><line x1="30" x2="320" y1="173.0" y2="173.0" stroke="#E5DDCF"/><rect x="39.6" y="78.0" width="18" height="69.4" rx="3" fill="#1D5BD8"/><text x="62.6" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">−9.3</text><rect x="67.6" y="78.0" width="18" height="48.6" rx="3" fill="#D4900A"/><text x="62.6" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">−6.5</text><text x="62.6" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜6日</text><text x="62.6" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">1週目</text><rect x="96.8" y="29.6" width="18" height="48.4" rx="3" fill="#1D5BD8"/><text x="119.8" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">+6.5</text><rect x="124.8" y="30.8" width="18" height="47.2" rx="3" fill="#D4900A"/><text x="119.8" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">+6.3</text><text x="119.8" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜13日</text><text x="119.8" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">2週目</text><rect x="154.0" y="78.0" width="18" height="57.7" rx="3" fill="#1D5BD8"/><text x="177.0" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">−7.7</text><rect x="182.0" y="78.0" width="18" height="50.9" rx="3" fill="#D4900A"/><text x="177.0" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">−6.8</text><text x="177.0" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜20日</text><text x="177.0" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">3週目</text><rect x="211.2" y="47.8" width="18" height="30.2" rx="3" fill="#1D5BD8"/><text x="234.2" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+4.0</text><rect x="239.2" y="49.2" width="18" height="28.8" rx="3" fill="#D4900A"/><text x="234.2" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+3.8</text><text x="234.2" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜27日</text><text x="234.2" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">4週目</text><rect x="268.4" y="60.6" width="18" height="17.4" rx="3" fill="#1D5BD8"/><text x="291.4" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+2.3</text><rect x="296.4" y="65.5" width="18" height="12.5" rx="3" fill="#D4900A"/><text x="291.4" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+1.7</text><text x="291.4" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">30日</text><text x="291.4" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">月末</text></svg><p class="cap jw" style="margin-top:6px">前の<wbr>週末の<wbr>終値からの<wbr>変化です。</p></div>
+  <div class="grp">米国株</div>
+  <div class="tiles">
+    <div class="tile"><div class="top"><span class="name">NYダウ</span><span class="badge dn">▼1.8%</span></div><div class="val">50,823<small>ドル</small></div><div class="prev jw">10月末 51,770ドル</div></div>
+    <div class="tile"><div class="top"><span class="name">S&amp;P500</span><span class="badge dn">▼3.1%</span></div><div class="val">7,344</div><div class="prev jw">10月末 7,580</div></div>
+    <div class="tile wide"><div class="l"><span class="name">NASDAQ総合</span><div class="val">24,479</div><div class="prev jw">10月末 25,437</div></div><div class="r jw"><span class="badge dn">▼3.8%</span><span class="note">ハイテク株が<wbr>多い<wbr>指数</span></div></div>
+  </div>
+  <div class="fchart" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;margin-top:10px"><h3 style="font-size:15.5px;margin:0" class="jw">米国株　週ごとの<wbr>騰落率</h3><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:6px 0 8px" class="jw"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1D5BD8;vertical-align:-1px;margin-right:4px"></i>NYダウ</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D4900A;vertical-align:-1px;margin-right:4px"></i>S&amp;P500</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7A4FD0;vertical-align:-1px;margin-right:4px"></i>NASDAQ総合</span></div><svg viewBox="-14 0 334 258" role="img" style="width:100%;height:auto;display:block"><line x1="30" x2="320" y1="168.0" y2="168.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="171.5" font-size="12" fill="#6B7280" text-anchor="end">−12%</text><line x1="30" x2="320" y1="138.0" y2="138.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="141.5" font-size="12" fill="#6B7280" text-anchor="end">−8%</text><line x1="30" x2="320" y1="108.0" y2="108.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="111.5" font-size="12" fill="#6B7280" text-anchor="end">−4%</text><line x1="30" x2="320" y1="78.0" y2="78.0" stroke="#16325C" stroke-width="1.5"/><text x="27" y="81.5" font-size="12" fill="#6B7280" text-anchor="end">0</text><line x1="30" x2="320" y1="48.0" y2="48.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="51.5" font-size="12" fill="#6B7280" text-anchor="end">+4%</text><line x1="30" x2="320" y1="18.0" y2="18.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="21.5" font-size="12" fill="#6B7280" text-anchor="end">+8%</text><line x1="30" x2="320" y1="173.0" y2="173.0" stroke="#E5DDCF"/><rect x="36.1" y="78.0" width="15" height="7.0" rx="3" fill="#1D5BD8"/><text x="62.6" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">−0.9</text><rect x="55.1" y="78.0" width="15" height="20.1" rx="3" fill="#D4900A"/><text x="62.6" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">−2.7</text><rect x="74.1" y="78.0" width="15" height="25.3" rx="3" fill="#7A4FD0"/><text x="62.6" y="212.0" font-size="12.5" font-weight="500" fill="#7A4FD0" fill-opacity="0.7" text-anchor="middle">−3.4</text><text x="62.6" y="232.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜6日</text><text x="62.6" y="245.0" font-size="12" fill="#6B7280" text-anchor="middle">1週目</text><rect x="93.3" y="62.5" width="15" height="15.5" rx="3" fill="#1D5BD8"/><text x="119.8" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+2.1</text><rect x="112.3" y="59.2" width="15" height="18.8" rx="3" fill="#D4900A"/><text x="119.8" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+2.5</text><rect x="131.3" y="61.0" width="15" height="17.0" rx="3" fill="#7A4FD0"/><text x="119.8" y="212.0" font-size="12.5" font-weight="500" fill="#7A4FD0" fill-opacity="0.7" text-anchor="middle">+2.3</text><text x="119.8" y="232.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜13日</text><text x="119.8" y="245.0" font-size="12" fill="#6B7280" text-anchor="middle">2週目</text><rect x="150.5" y="78.0" width="15" height="60.2" rx="3" fill="#1D5BD8"/><text x="177.0" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">−8.0</text><rect x="169.5" y="78.0" width="15" height="64.6" rx="3" fill="#D4900A"/><text x="177.0" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">−8.6</text><rect x="188.5" y="78.0" width="15" height="75.1" rx="3" fill="#7A4FD0"/><text x="177.0" y="212.0" font-size="12.5" font-weight="800" fill="#7A4FD0" fill-opacity="1" text-anchor="middle">−10.0</text><text x="177.0" y="232.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜20日</text><text x="177.0" y="245.0" font-size="12" fill="#6B7280" text-anchor="middle">3週目</text><rect x="207.7" y="37.1" width="15" height="40.9" rx="3" fill="#1D5BD8"/><text x="234.2" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">+5.5</text><rect x="226.7" y="36.0" width="15" height="42.0" rx="3" fill="#D4900A"/><text x="234.2" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">+5.6</text><rect x="245.7" y="27.9" width="15" height="50.1" rx="3" fill="#7A4FD0"/><text x="234.2" y="212.0" font-size="12.5" font-weight="800" fill="#7A4FD0" fill-opacity="1" text-anchor="middle">+6.7</text><text x="234.2" y="232.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜27日</text><text x="234.2" y="245.0" font-size="12" fill="#6B7280" text-anchor="middle">4週目</text><rect x="264.9" y="76.5" width="15" height="1.5" rx="3" fill="#1D5BD8"/><text x="291.4" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+0.1</text><rect x="283.9" y="73.1" width="15" height="4.9" rx="3" fill="#D4900A"/><text x="291.4" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+0.6</text><rect x="302.9" y="67.1" width="15" height="10.9" rx="3" fill="#7A4FD0"/><text x="291.4" y="212.0" font-size="12.5" font-weight="500" fill="#7A4FD0" fill-opacity="0.7" text-anchor="middle">+1.4</text><text x="291.4" y="232.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">30日</text><text x="291.4" y="245.0" font-size="12" fill="#6B7280" text-anchor="middle">月末</text></svg><p class="cap jw" style="margin-top:6px">前の<wbr>週末の<wbr>終値からの<wbr>変化です。<br>※日付は<wbr>米国の<wbr>日付です。</p></div>
+  <div class="grp">世界・新興国</div>
+  <div class="tiles">
+    <div class="tile"><div class="top"><span class="name">オルカン</span><span class="badge dn">▼4.1%</span></div><div class="val">36,180<small>円</small></div><div class="prev jw">10月末 37,716円</div></div>
+    <div class="tile"><div class="top"><span class="name">新興国株</span><span class="badge dn">▼6.3%</span></div><div class="val">23,871<small>円</small></div><div class="prev jw">10月末 25,471円</div></div>
+  </div>
+  <p class="cap jw">eMAXIS Slimの<wbr>基準価額です。<br>円での<wbr>値で、<wbr>為替の<wbr>動きも<wbr>含みます。</p>
+  <div class="fchart" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;margin-top:10px"><h3 style="font-size:15.5px;margin:0" class="jw">世界・新興国　週ごとの<wbr>騰落率</h3><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:6px 0 8px"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1D5BD8;vertical-align:-1px;margin-right:4px"></i>オルカン</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D4900A;vertical-align:-1px;margin-right:4px"></i>新興国株</span></div><svg viewBox="-14 0 334 244" role="img" style="width:100%;height:auto;display:block"><line x1="30" x2="320" y1="168.0" y2="168.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="171.5" font-size="12" fill="#6B7280" text-anchor="end">−12%</text><line x1="30" x2="320" y1="138.0" y2="138.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="141.5" font-size="12" fill="#6B7280" text-anchor="end">−8%</text><line x1="30" x2="320" y1="108.0" y2="108.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="111.5" font-size="12" fill="#6B7280" text-anchor="end">−4%</text><line x1="30" x2="320" y1="78.0" y2="78.0" stroke="#16325C" stroke-width="1.5"/><text x="27" y="81.5" font-size="12" fill="#6B7280" text-anchor="end">0</text><line x1="30" x2="320" y1="48.0" y2="48.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="51.5" font-size="12" fill="#6B7280" text-anchor="end">+4%</text><line x1="30" x2="320" y1="18.0" y2="18.0" stroke="#E5DDCF" stroke-width="1"/><text x="27" y="21.5" font-size="12" fill="#6B7280" text-anchor="end">+8%</text><line x1="30" x2="320" y1="173.0" y2="173.0" stroke="#E5DDCF"/><rect x="39.6" y="78.0" width="18" height="27.6" rx="3" fill="#1D5BD8"/><text x="62.6" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">−3.7</text><rect x="67.6" y="78.0" width="18" height="23.6" rx="3" fill="#D4900A"/><text x="62.6" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">−3.2</text><text x="62.6" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜6日</text><text x="62.6" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">1週目</text><rect x="96.8" y="48.7" width="18" height="29.3" rx="3" fill="#1D5BD8"/><text x="119.8" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+3.9</text><rect x="124.8" y="60.1" width="18" height="17.9" rx="3" fill="#D4900A"/><text x="119.8" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+2.4</text><text x="119.8" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜13日</text><text x="119.8" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">2週目</text><rect x="154.0" y="78.0" width="18" height="43.2" rx="3" fill="#1D5BD8"/><text x="177.0" y="184.0" font-size="12.5" font-weight="800" fill="#1D5BD8" fill-opacity="1" text-anchor="middle">−5.8</text><rect x="182.0" y="78.0" width="18" height="47.1" rx="3" fill="#D4900A"/><text x="177.0" y="198.0" font-size="12.5" font-weight="800" fill="#D4900A" fill-opacity="1" text-anchor="middle">−6.3</text><text x="177.0" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜20日</text><text x="177.0" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">3週目</text><rect x="211.2" y="76.5" width="18" height="1.5" rx="3" fill="#1D5BD8"/><text x="234.2" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+0.1</text><rect x="239.2" y="78.0" width="18" height="9.0" rx="3" fill="#D4900A"/><text x="234.2" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">−1.2</text><text x="234.2" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜27日</text><text x="234.2" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">4週目</text><rect x="268.4" y="66.0" width="18" height="12.0" rx="3" fill="#1D5BD8"/><text x="291.4" y="184.0" font-size="12.5" font-weight="500" fill="#1D5BD8" fill-opacity="0.7" text-anchor="middle">+1.6</text><rect x="296.4" y="62.4" width="18" height="15.6" rx="3" fill="#D4900A"/><text x="291.4" y="198.0" font-size="12.5" font-weight="500" fill="#D4900A" fill-opacity="0.7" text-anchor="middle">+2.1</text><text x="291.4" y="218.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">30日</text><text x="291.4" y="231.0" font-size="12" fill="#6B7280" text-anchor="middle">月末</text></svg><p class="cap jw" style="margin-top:6px">前の<wbr>週末の<wbr>基準価額からの<wbr>変化です。<br>※日付は<wbr>日本の<wbr>日付です。</p></div>
+  <div class="grp">為替</div>
+  <div class="tiles">
+    <div class="tile wide"><div class="l"><span class="name">ドル円</span><div class="val">159.62<small>円</small></div><div class="prev jw">10月末 157.55円</div></div><div class="r jw"><span class="badge fl">2.07円 円安</span><span class="note">月中は<wbr>157〜160円で<wbr>推移</span></div></div>
+  </div>
+  <div class="fchart" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;margin-top:10px"><h3 style="font-size:15.5px;margin:0" class="jw">ドル円　週ごとの<wbr>動き</h3><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:6px 0 8px" class="jw"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D4900A;vertical-align:-1px;margin-right:4px"></i>円安<wbr>（ドルが<wbr>上がった）</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1D5BD8;vertical-align:-1px;margin-right:4px"></i><wbr>円高<wbr>（ドルが<wbr>下がった）</span></div><svg viewBox="-14 0 334 222" role="img" style="width:100%;height:auto;display:block"><line x1="34" x2="320" y1="18.0" y2="18.0" stroke="#E5DDCF" stroke-width="1"/><text x="30" y="21.5" font-size="12" fill="#6B7280" text-anchor="end">+2円</text><line x1="34" x2="320" y1="53.0" y2="53.0" stroke="#E5DDCF" stroke-width="1"/><text x="30" y="56.5" font-size="12" fill="#6B7280" text-anchor="end">+1円</text><line x1="34" x2="320" y1="88.0" y2="88.0" stroke="#16325C" stroke-width="1.5"/><text x="30" y="91.5" font-size="12" fill="#6B7280" text-anchor="end">0</text><line x1="34" x2="320" y1="123.0" y2="123.0" stroke="#E5DDCF" stroke-width="1"/><text x="30" y="126.5" font-size="12" fill="#6B7280" text-anchor="end">−1円</text><line x1="34" x2="320" y1="158.0" y2="158.0" stroke="#E5DDCF" stroke-width="1"/><text x="30" y="161.5" font-size="12" fill="#6B7280" text-anchor="end">−2円</text><rect x="57.0" y="61.4" width="22" height="26.6" rx="3" fill="#D4900A"/><text x="68.0" y="174.0" font-size="12.5" font-weight="600" fill="#D4900A" text-anchor="middle">+0.76</text><text x="68.0" y="194.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜6日</text><text x="68.0" y="208.0" font-size="12" fill="#6B7280" text-anchor="middle">1週目</text><rect x="113.0" y="28.5" width="22" height="59.5" rx="3" fill="#D4900A"/><text x="124.0" y="174.0" font-size="12.5" font-weight="800" fill="#D4900A" text-anchor="middle">+1.70</text><text x="124.0" y="194.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜13日</text><text x="124.0" y="208.0" font-size="12" fill="#6B7280" text-anchor="middle">2週目</text><rect x="169.0" y="88.0" width="22" height="41.0" rx="3" fill="#1D5BD8"/><text x="180.0" y="174.0" font-size="12.5" font-weight="800" fill="#1D5BD8" text-anchor="middle">−1.17</text><text x="180.0" y="194.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜20日</text><text x="180.0" y="208.0" font-size="12" fill="#6B7280" text-anchor="middle">3週目</text><rect x="225.0" y="61.4" width="22" height="26.6" rx="3" fill="#D4900A"/><text x="236.0" y="174.0" font-size="12.5" font-weight="600" fill="#D4900A" text-anchor="middle">+0.76</text><text x="236.0" y="194.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">〜27日</text><text x="236.0" y="208.0" font-size="12" fill="#6B7280" text-anchor="middle">4週目</text><rect x="281.0" y="80.3" width="22" height="7.7" rx="3" fill="#D4900A"/><text x="292.0" y="174.0" font-size="12.5" font-weight="600" fill="#D4900A" text-anchor="middle">+0.22</text><text x="292.0" y="194.0" font-size="12" font-weight="800" fill="#16325C" text-anchor="middle">30日</text><text x="292.0" y="208.0" font-size="12" fill="#6B7280" text-anchor="middle">月末</text></svg><p class="cap jw" style="margin-top:6px">前の<wbr>週末からの<wbr>1ドルあたりの<wbr>変化<wbr>（円）です。<br>ニューヨーク<wbr>正午の<wbr>値<wbr>（米国の<wbr>日付）をもとに<wbr>計算しているため、<wbr>上の<wbr>タイルの<wbr>月末の<wbr>値とは<wbr>少しずれることがあります。</p></div>
+  <div class="grp jw">1か月の<wbr>推移<wbr>（10月末からの<wbr>騰落率）</div>
+  <div class="fchart" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px"><h3 style="font-size:15.5px;margin:0" class="jw">日本・米国・世界の<wbr>1か月</h3><svg viewBox="-10 0 388 226" role="img" style="width:100%;height:auto;display:block"><line x1="32" x2="294" y1="16.0" y2="16.0" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="19.5" font-size="13" fill="#6B7280" text-anchor="end">+2%</text><line x1="32" x2="294" y1="41.7" y2="41.7" stroke="#16325C" stroke-width="1.5"/><text x="28" y="45.2" font-size="13" fill="#6B7280" text-anchor="end">0</text><line x1="32" x2="294" y1="67.4" y2="67.4" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="70.9" font-size="13" fill="#6B7280" text-anchor="end">−2%</text><line x1="32" x2="294" y1="93.1" y2="93.1" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="96.6" font-size="13" fill="#6B7280" text-anchor="end">−4%</text><line x1="32" x2="294" y1="118.9" y2="118.9" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="122.4" font-size="13" fill="#6B7280" text-anchor="end">−6%</text><line x1="32" x2="294" y1="144.6" y2="144.6" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="148.1" font-size="13" fill="#6B7280" text-anchor="end">−8%</text><line x1="32" x2="294" y1="170.3" y2="170.3" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="173.8" font-size="13" fill="#6B7280" text-anchor="end">−10%</text><line x1="32" x2="294" y1="196.0" y2="196.0" stroke="#E5DDCF" stroke-width="1"/><text x="28" y="199.5" font-size="13" fill="#6B7280" text-anchor="end">−12%</text><line x1="38.0" x2="38.0" y1="196" y2="200" stroke="#9AA3B2"/><text x="38.0" y="213" font-size="13" font-weight="700" fill="#16325C" text-anchor="middle">10月末</text><line x1="94.5" x2="94.5" y1="196" y2="200" stroke="#9AA3B2"/><text x="94.5" y="213" font-size="13" font-weight="700" fill="#16325C" text-anchor="middle">11/6</text><line x1="150.9" x2="150.9" y1="196" y2="200" stroke="#9AA3B2"/><text x="150.9" y="213" font-size="13" font-weight="700" fill="#16325C" text-anchor="middle">11/13</text><line x1="207.4" x2="207.4" y1="196" y2="200" stroke="#9AA3B2"/><text x="207.4" y="213" font-size="13" font-weight="700" fill="#16325C" text-anchor="middle">11/20</text><line x1="288.0" x2="288.0" y1="196" y2="200" stroke="#9AA3B2"/><text x="284.0" y="213" font-size="13" font-weight="700" fill="#16325C" text-anchor="middle">11/30</text><polyline points="38.0,41.7 62.2,45.9 78.3,64.1 86.4,86.7 94.5,160.7 118.6,133.4 126.7,99.2 134.8,83.2 142.8,91.9 150.9,85.3 175.1,115.4 183.2,131.7 191.2,128.4 199.3,119.8 207.4,180.9 239.6,136.1 247.7,169.3 255.7,159.4 263.8,134.7 288.0,107.1" fill="none" stroke="#1D5BD8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288.0" cy="107.1" r="3.4" fill="#1D5BD8"/><polyline points="38.0,41.7 62.2,48.3 70.3,43.6 78.3,23.3 86.4,80.1 94.5,76.2 118.6,46.8 126.7,51.7 134.8,35.0 142.8,39.6 150.9,44.8 175.1,69.4 183.2,82.3 191.2,85.2 199.3,110.3 207.4,155.3 231.5,99.9 239.6,106.0 247.7,109.1 263.8,89.6 288.0,81.6" fill="none" stroke="#D4900A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288.0" cy="81.6" r="3.4" fill="#D4900A"/><polyline points="38.0,41.7 62.2,55.5 70.3,45.0 78.3,26.6 86.4,98.4 94.5,85.1 118.6,51.0 126.7,60.5 134.8,40.2 142.8,45.3 150.9,56.9 175.1,88.6 183.2,97.7 191.2,92.6 199.3,120.5 207.4,184.2 231.5,109.8 239.6,127.8 247.7,135.3 263.8,107.8 288.0,90.1" fill="none" stroke="#7A4FD0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288.0" cy="90.1" r="3.4" fill="#7A4FD0"/><polyline points="38.0,41.7 62.2,59.7 78.3,57.3 86.4,41.3 94.5,89.0 118.6,87.0 126.7,61.2 134.8,56.6 142.8,37.1 150.9,40.6 175.1,46.4 183.2,71.9 191.2,85.2 199.3,91.4 207.4,114.7 239.6,115.9 247.7,113.2 255.7,121.9 263.8,113.5 288.0,94.1" fill="none" stroke="#0B8A5F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288.0" cy="94.1" r="3.4" fill="#0B8A5F"/><polyline points="38.0,41.7 62.2,61.2 78.3,68.8 86.4,62.4 94.5,82.2 118.6,109.9 126.7,88.4 134.8,64.8 142.8,37.0 150.9,52.6 175.1,57.3 183.2,95.0 191.2,108.7 199.3,112.6 207.4,132.6 239.6,170.1 247.7,130.6 255.7,164.8 263.8,147.0 288.0,122.5" fill="none" stroke="#C8202E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="288.0" cy="122.5" r="3.4" fill="#C8202E"/><line x1="291" y1="81.6" x2="301" y2="73" stroke="#D4900A" stroke-width="1"/><text x="304" y="78" font-size="14" font-weight="700" fill="#D4900A">S&amp;P500</text><line x1="291" y1="90.1" x2="301" y2="88" stroke="#7A4FD0" stroke-width="1"/><text x="304" y="93" font-size="14" font-weight="700" fill="#7A4FD0">NASDAQ</text><line x1="291" y1="94.1" x2="301" y2="103" stroke="#0B8A5F" stroke-width="1"/><text x="304" y="108" font-size="14" font-weight="700" fill="#0B8A5F">オルカン</text><line x1="291" y1="107.1" x2="301" y2="118" stroke="#1D5BD8" stroke-width="1"/><text x="304" y="123" font-size="14" font-weight="700" fill="#1D5BD8">日経平均</text><line x1="291" y1="122.5" x2="301" y2="133" stroke="#C8202E" stroke-width="1"/><text x="304" y="138" font-size="14" font-weight="700" fill="#C8202E">新興国株</text></svg></div>
+  <p class="cap jw">10月末の<wbr>終値を<wbr>0として、<wbr>11月の<wbr>中でどう<wbr>動いたかを<wbr>表しています<wbr>（オルカン・新興国株は<wbr>基準価額）。<br>日本株・米国株は<wbr>20日に、<wbr>オルカン・新興国株は<wbr>24〜26日に<wbr>一番<wbr>低くなり、<wbr>月末にかけて<wbr>少し<wbr>戻しました。<br>※日本株と<wbr>ファンドは<wbr>日本の<wbr>日付、<wbr>米国株は<wbr>米国の<wbr>日付です。</p>
+  <div class="grp jw">投資家の<wbr>不安の<wbr>大きさ</div>
+  <div class="tiles">
+    <div class="tile wide"><div class="l"><span class="name">VIX（恐怖指数）</span><div class="val">21.85</div><div class="prev jw">10月末 19.42</div></div><div class="r jw"><span class="badge dn">2.43上昇</span><span class="note">20日に<wbr>35.89まで<wbr>上昇</span></div></div>
+  </div>
+  <p class="cap jw">米国株がこの<wbr>先どれだけ<wbr>大きく<wbr>動きそうかを<wbr>表す数字。<wbr>大きいほど<wbr>不安が<wbr>強い<wbr>状態で、<wbr>20前後が<wbr>目安とされます。</p>
+  <div class="vixc" aria-label="11月の恐怖指数の動き">
+    <h3 class="jw">11月の<wbr>恐怖指数<wbr>（主な<wbr>日の<wbr>終値）</h3>
+    <span class="vleg">目安とされる20（目盛りは0〜40）</span>
+    <div class="vplot"><div class="vin"><div class="vline" style="bottom:50%"></div></div><div class="vcol"><b style="bottom:calc(48.6% + 3px)">19.42</b><i style="height:48.6%"></i></div><div class="vcol lo"><b style="bottom:calc(41.5% + 3px)">16.61</b><i style="height:41.5%"></i></div><div class="vcol"><b style="bottom:calc(70.5% + 3px)">28.18</b><i style="height:70.5%"></i></div><div class="vcol hi"><b style="bottom:calc(89.7% + 3px)">35.89</b><i style="height:89.7%"></i></div><div class="vcol"><b style="bottom:calc(65.9% + 3px)">26.36</b><i style="height:65.9%"></i></div><div class="vcol end"><b style="bottom:calc(54.6% + 3px)">21.85</b><i style="height:54.6%"></i></div></div>
+    <div class="vlab jw"><span><b>10/30</b>10月末</span><span><b>11/4</b>最低</span><span><b>11/5</b>選挙後</span><span><b>11/20</b>最高</span><span><b>11/24</b>持ち直し</span><span><b>11/30</b>月末</span></div>
+    <p class="cap jw">株が<wbr>大きく<wbr>下げた<wbr>日に<wbr>不安も<wbr>大きくなり、<wbr>20日に<wbr>11月で<wbr>最も<wbr>高い<span class="nw"><wbr>35.89</span>に。<br>月末は<wbr>21台まで<wbr>戻りました。<br>※日付は<wbr>米国の<wbr>日付です。</p>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.risingbull.co.jp/stock/stock-column202611" target="_blank" rel="noopener">ライジングブル「2026年11月の経済指標まとめ」</a>（日経平均・TOPIX・S&amp;P500・ドル円）、<a href="https://www.wral.com/news/ap/01d37-how-major-us-stock-indexes-fared-monday-11-30-2026/" target="_blank" rel="noopener">AP通信（11/30）</a>、<a href="https://krmg.com/2026/10/30/how-major-us-stock-indexes-fared-friday-10-30-2026/" target="_blank" rel="noopener">AP通信（10/30）</a>、<a href="https://www.oanda.jp/lab-education/market_news/mn_1046414_202611301751/" target="_blank" rel="noopener">OANDA（11/30）</a>、<a href="https://www.chase.com/personal/investments/learning-and-insights/article/november-2026-stock-market-recap" target="_blank" rel="noopener">Chase（月間騰落率）</a>、<a href="https://www.gaitame.com/media/entry/2026/12/01/191335" target="_blank" rel="noopener">外為どっとコム（12/1、ドル円の月中の値幅）</a>、マネックス証券のファンドページ（<a href="https://fund.monex.co.jp/detail-ideco/0331418A/1000?type=list" target="_blank" rel="noopener">オルカン</a>・<a href="https://fund.monex.co.jp/detail/0331C177?type=list" target="_blank" rel="noopener">新興国株</a>の基準価額）。毎日の動きは<a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>（日経平均・NYダウ・S&amp;P500・NASDAQ総合の終値）、<a href="https://finance.yahoo.co.jp/quote/998405.T/history" target="_blank" rel="noopener">Yahoo!ファイナンス（TOPIXの終値）</a>より計算。VIXは<a href="https://fred.stlouisfed.org/series/VIXCLS" target="_blank" rel="noopener">セントルイス連銀FRED</a>（Cboe公表の終値）、<a href="https://fx.minkabu.jp/news/385801" target="_blank" rel="noopener">みんかぶ（12/1）</a>より。</p></div></details>
+</section>
+
+<section id="nov-events">
+  <div class="sh"><h2 class="jw">11月に<wbr>何があった？</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span></div>
+  <p class="key">AIへの巨額投資が<br>本当にもうかるのかという不安と、<br>利上げの見方が重なりました。</p>
+
+  <div class="grp jw">日付順　11月の<wbr>主な<wbr>出来事</div>
+  <div class="evs">
+    <div class="evc dn"><div class="dt"><b>5</b><span>木</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg us">米国</span></div><span class="mv dn"><small>NASDAQ</small>▼5.5%</span></div><h4 class="jw">中間選挙の<wbr>後に<wbr>急落</h4><p class="jw">議会の<wbr>多数派が<wbr>変わり、<wbr>AI向けデータ<wbr>センターなどへの<wbr>規制が<wbr>強まるとの<wbr>見方</p></div></div>
+    <div class="evc dn"><div class="dt"><b>12</b><span>〜20日</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg us">米国</span></div><span class="mv dn"><small>S&amp;P500</small>7日続落</span></div><h4 class="jw">S&amp;P500が<wbr>7日続けて<wbr>下落</h4><p class="jw">2020年2月以来の<wbr>長さ。<br>エヌビディアの<wbr>CEO辞任の<wbr>発表や、<wbr>中国向けの<wbr>半導体の<wbr>規制が<wbr>重しに</p></div></div>
+    <div class="evc dn"><div class="dt"><b>20</b><span>金</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg">日本</span></div><span class="mv dn"><small>日経平均</small>▼5.06%</span></div><h4 class="jw">日経平均が<wbr>3,007円安</h4><p class="jw">米国の<wbr>AI関連株の<wbr>下げが<wbr>波及。<br>過去5番目の<wbr>下げ幅で、<wbr>終値は<span class="nw"><wbr>56,436円</span></p></div></div>
+    <div class="evc dn"><div class="dt"><b>20</b><span>金</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg us">米国</span></div><span class="mv dn"><small>NASDAQ</small>▼5.28%</span></div><h4 class="jw">AI関連株の<wbr>売りが<wbr>加速</h4><p class="jw">大型の<wbr>AI企業の<wbr>上場がきっかけに。<br>恐怖指数は<wbr>11月で<wbr>最も<wbr>高い<span class="nw"><wbr>35.89</span>に</p><div class="sub jw"><span class="mv dn"><small>エヌビディア</small>▼約14%</span></div></div></div>
+    <div class="evc up"><div class="dt"><b>23</b><span>月</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg us">米国</span></div><span class="mv up"><small>NASDAQ</small>▲6.5%</span></div><h4 class="jw">エヌビディアが<wbr>創業者を<wbr>CEOに</h4><p class="jw">経営の<wbr>不透明感が<wbr>和らぎ、<wbr>ハイテク株が<wbr>大きく<wbr>反発</p></div></div>
+    <div class="evc up"><div class="dt"><b>24</b><span>火</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg">日本</span></div><span class="mv up"><small>日経平均</small>▲2,207円</span></div><h4 class="jw">日経平均が<wbr>2,207円高</h4><p class="jw">米国の<wbr>半導体株の<wbr>急反発が<wbr>追い風に</p></div></div>
+    <div class="evc up"><div class="dt"><b>30</b><span>月</span></div><div class="bd"><div class="tp"><div class="tags"><span class="tg">日本</span></div><span class="mv fl"><small>日経平均</small>6万円台</span></div><h4 class="jw">約半月ぶりに<wbr>6万円台を<wbr>回復</h4><p class="jw">25日から<wbr>上昇が<wbr>続き、<wbr>月末は<span class="nw"><wbr>60,070円</span></p></div></div>
+  </div>
+  <p class="cap jw">日付は、<wbr>日本のできごとは<wbr>日本の<wbr>日付、<wbr>米国のできごとは<wbr>米国の<wbr>日付です。</p>
+
+  <div class="why">
+    <h3 class="jw"><i class="n">下げ方の<wbr>違い</i><wbr>指数によって<wbr>差が<wbr>出た<wbr>理由</h3>
+    <ul>
+      <li class="jw"><b>日経平均<wbr>（−5.1%）と<wbr>TOPIX<wbr>（−2.2%）</b>：<br>日経平均は<wbr>株価の<wbr>高い<wbr>AI・半導体関連の<wbr>影響を<wbr>強く<wbr>受けるため、<wbr>下げが<wbr>大きく。<br>国内向けの<wbr>事業が<wbr>中心の<wbr>会社の<wbr>株は、<wbr>AI関連ほど<wbr>下げませんでした</li>
+      <li class="jw"><b>NYダウ<wbr>（−1.8%）</b>：<br>景気に<wbr>左右されにくい会社が<wbr>多く、<wbr>下げは<wbr>小さめでした</li>
+      <li class="jw"><b>米国株全体</b>：2008年以来の<wbr>弱い<wbr>11月。<br>物価の<wbr>高止まりで、<wbr>12月の<wbr>利上げの<wbr>見方が<wbr>強まったことも<wbr>重しになりました</li>
+    </ul>
+  </div>
+
+  <div class="grp jw">経済指標　日米の<wbr>景気と<wbr>物価</div>
+  <div class="ecos">
+    <div class="eco"><div class="eh"><span class="tg us">米国</span><span class="ed"></span><span class="vd hi">上方修正</span></div><h4 class="jw">7〜9月の<wbr>成長率<small><wbr>（改定値・年率）</small></h4><p class="ew jw">米国の<wbr>景気の<wbr>大きさ<wbr>（GDP）の<wbr>伸び</p><div class="eb"><div class="er"><span>速報値</span><div class="et pos"><i style="left:0;width:79.1%"></i></div><b>+3.4%</b></div><div class="er rs"><span>結果</span><div class="et pos"><i style="left:0;width:100.0%"></i></div><b>+4.3%</b></div></div><p class="em jw">景気は<b><wbr>速報値より<wbr>強かった</b>ことが<wbr>分かりました</p><div class="eim"><span class="lb">この結果が与えやすい影響（一般的な傾向）</span><div class="chips2 jw"><span class="r">米国の<wbr>金利<b>上がりやすい</b></span><span class="r"><wbr>株<b>重しになりやすい</b></span><span class="y"><wbr>ドル円<b>円安方向</b></span></div><p class="act jw"><i>なぜ？</i><br>景気や<wbr>物価が<wbr>強いと、<wbr>利上げが<wbr>続くとの<wbr>見方から<wbr>金利が<wbr>上がり、<wbr>株には<wbr>重し、<wbr>ドルは<wbr>買われやすくなります。</p></div></div>
+    <div class="eco"><div class="eh"><span class="tg us">米国</span><span class="ed"></span><span class="vd hi">予想より強い</span></div><h4 class="jw">10月の<wbr>雇用<small><wbr>（働く<wbr>人の<wbr>増加）</small></h4><p class="ew jw">会社などで<wbr>働く<wbr>人が、<wbr>1か月でどれだけ<wbr>増えたか</p><div class="eb"><div class="er fc"><span>予想</span><div class="et pos"><i style="left:0;width:35.8%"></i></div><b>+5.9万人</b></div><div class="er rs"><span>結果</span><div class="et pos"><i style="left:0;width:100.0%"></i></div><b>+16.5万人</b></div></div><p class="em jw">予想を<wbr>大きく<wbr>上回りました。<br>のちに<b><wbr>＋14.4万人</b>に<wbr>修正されています</p><div class="eim"><span class="lb">この結果が与えやすい影響（一般的な傾向）</span><div class="chips2 jw"><span class="r">米国の<wbr>金利<b>上がりやすい</b></span><span class="r"><wbr>株<b>重しになりやすい</b></span><span class="y"><wbr>ドル円<b>円安方向</b></span></div></div></div>
+    <div class="eco"><div class="eh"><span class="tg us">米国</span><span class="ed"></span><span class="vd hi">予想より高い</span></div><h4 class="jw">10月の<wbr>消費者物価<small><wbr>（前月比）</small></h4><p class="ew jw">物の<wbr>値段の<wbr>上がり方。<br>米国の<wbr>利上げの<wbr>判断材料です</p><div class="eb"><div class="er"><span>前回</span><div class="et pos"><i style="left:0;width:100.0%"></i></div><b>+0.6%</b></div><div class="er fc"><span>予想</span><div class="et pos"><i style="left:0;width:50.0%"></i></div><b>+0.3%</b></div><div class="er rs"><span>結果</span><div class="et pos"><i style="left:0;width:66.7%"></i></div><b>+0.4%</b></div></div><p class="em jw">伸びは<wbr>前月より<wbr>小さくなったものの、<b><wbr>予想は<wbr>上回りました</b></p><div class="eim"><span class="lb">この結果が与えやすい影響（一般的な傾向）</span><div class="chips2 jw"><span class="r">米国の<wbr>金利<b>上がりやすい</b></span><span class="r"><wbr>株<b>重しになりやすい</b></span><span class="y"><wbr>ドル円<b>円安方向</b></span></div><p class="act jw"><i>実際は</i><br>12月の<wbr>0.25%の<wbr>利上げの<wbr>確率は<span class="nw"><b>約89%</b>に。</span><br>0.5%の<wbr>利上げの<wbr>見方も<wbr>出ました</p></div></div>
+    <div class="eco"><div class="eh"><span class="tg us">米国</span><span class="ed"></span></div><h4 class="jw">10月の<wbr>個人消費の<wbr>物価<small><wbr>（食品・エネルギー<wbr>除く・前年比）</small></h4><p class="ew jw">米国の<wbr>中央銀行がいちばん重視する<wbr>物価</p><div class="eb"><div class="eone"><span>結果</span><b class="">+3.3%</b></div></div><p class="em jw">目標の<b><wbr>2%を<wbr>大きく<wbr>上回る</b><wbr>水準が<wbr>続いています</p></div>
+    <div class="eco"><div class="eh jw"><span class="tg">日本</span><span class="ed"></span><span class="vd lo">4期ぶりマイナス</span></div><h4 class="jw">7〜9月の<wbr>成長率<small><wbr>（速報値・年率）</small></h4><p class="ew jw">日本の<wbr>景気の<wbr>大きさ<wbr>（GDP）の<wbr>伸び</p><div class="eb"><div class="eone"><span>結果</span><b class="neg">−0.1%</b></div></div><p class="em jw"><b>個人消費の<wbr>減少</b>などで、<wbr>4四半期ぶりの<wbr>マイナスに</p><div class="eim"><span class="lb">この結果が与えやすい影響（一般的な傾向）</span><div class="chips2 jw"><span class="s">日銀の<wbr>利上げの<wbr>見方<b>弱まりやすい</b></span><span class="y"><wbr>ドル円<b>円安方向</b></span></div><p class="act jw"><i>なぜ？</i><br>日本の<wbr>景気や<wbr>物価が<wbr>弱いと、<wbr>日銀が<wbr>利上げしにくいとの<wbr>見方から、<wbr>円が<wbr>売られやすくなります。</p></div></div>
+    <div class="eco"><div class="eh"><span class="tg">日本</span><span class="ed"></span></div><h4 class="jw">10月の<wbr>消費者物価<small><wbr>（生鮮食品を<wbr>除く・前年比）</small></h4><p class="ew jw">日本の<wbr>物の<wbr>値段の<wbr>上がり方</p><div class="eb"><div class="er"><span>前回</span><div class="et pos"><i style="left:0;width:95.5%"></i></div><b>+2.1%</b></div><div class="er rs"><span>結果</span><div class="et pos"><i style="left:0;width:100.0%"></i></div><b>+2.2%</b></div></div><p class="em jw">伸びは<b>やや<wbr>高まりました</b></p></div>
+  </div>
+  <p class="cap jw">バーは、<wbr>前回・予想と<wbr>結果の<wbr>大きさを<wbr>比べたものです。<br>真ん中の<wbr>線がある<wbr>図は、<wbr>右が<wbr>プラス、<wbr>左が<wbr>マイナス。<br>点線は<wbr>発表前の<wbr>予想です。<br>「与えやすい<wbr>影響」は<wbr>一般的な<wbr>傾向です。<br>実際の<wbr>値動きは、<wbr>ほかの<wbr>材料でも<wbr>変わります。</p>
+  <div class="why">
+    <h3 class="jw"><i class="n">まとめ</i>日米の<wbr>景気と<wbr>物価</h3>
+    <ul>
+      <li class="jw">米国は<wbr>景気が<wbr>強く<wbr>物価も<wbr>高止まり。<br>利上げの<wbr>見方を<wbr>後押ししました</li>
+      <li class="jw">日本は<wbr>景気が<wbr>足踏みする<wbr>一方、<wbr>物価の<wbr>伸びはやや<wbr>高まりました</li>
+    </ul>
+  </div>
+
+  <p class="point jw"><b>ポイント</b><br>景気が<wbr>急に<wbr>悪くなったための<wbr>下げではなく、<wbr>AI関連株への<wbr>期待が<wbr>膨らんだ<wbr>反動に、<wbr>規制と<wbr>利上げへの<wbr>不安が<wbr>重なった<wbr>下げとの<wbr>見方が<wbr>多いです。</p>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.chase.com/personal/investments/learning-and-insights/article/november-2026-stock-market-recap" target="_blank" rel="noopener">Chase</a>、<a href="https://www.zaikei.co.jp/article/20261121/878679.html" target="_blank" rel="noopener">財経新聞（11/21）</a>、<a href="https://tbladvisory.com/20261120nk/" target="_blank" rel="noopener">世界一やさしい投資の学校（11/20・11/24・11/30）</a>、<a href="https://www.gaitame.com/media/entry/2026/12/01/191335" target="_blank" rel="noopener">外為どっとコム（12/1）</a>、<a href="https://www.risingbull.co.jp/stock/stock-column202611" target="_blank" rel="noopener">ライジングブル</a>、<a href="https://bea.gov/news/2026/personal-income-and-outlays-october-2026" target="_blank" rel="noopener">米商務省（11/25）</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261116de76344" target="_blank" rel="noopener">NHK（11/16）</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261120de78800" target="_blank" rel="noopener">NHK（11/20）</a>、<a href="https://www.oanda.jp/lab-education/market_news/nfp-nov-2026-review/" target="_blank" rel="noopener">OANDA（12/5、雇用の修正）</a>、<a href="https://www.zaikei.co.jp/article/20261107/876520.html" target="_blank" rel="noopener">財経新聞（11/7、雇用の予想）</a>、<a href="https://www.newsweekjapan.jp/articles/-/339690" target="_blank" rel="noopener">ロイター（11/10、利上げの確率）</a>、<a href="https://fred.stlouisfed.org/series/DEXJPUS" target="_blank" rel="noopener">FRED（ドル円の週ごとの動き）</a>、<a href="https://www.usinflationcalculator.com/inflation/us-cpi-nov-2026-prices-fall-as-inflation-holds-at-3-7/100073434/" target="_blank" rel="noopener">米労働統計局のデータ（9月の消費者物価）</a></p></div></details>
+
+  <div class="divider">過去の12月は？</div>
+  <p class="cap jw">過去30年<wbr>（1996〜2025年）の<wbr>12月の<wbr>成績<wbr>（11月末から<wbr>12月末までの<wbr>変化）</p>
+  <div class="ptab" role="table" aria-label="過去30年の12月の成績">
+    <div class="prow head jw" role="row"><span>指数</span><span>上がった<wbr>年<small>30年中</small></span><span>平均</span><span>2018年</span></div>
+    <div class="prow jw" role="row"><span>日経平均</span><span>18回<small>60%</small></span><span class="g">+0.6%</span><span class="r">−10.5%</span></div>
+    <div class="prow jw" role="row"><span>TOPIX</span><span>18回<small>60%</small></span><span class="g">+0.7%</span><span class="r">−10.4%</span></div>
+    <div class="prow jw" role="row"><span>NYダウ</span><span>20回<small>67%</small></span><span class="g">+0.9%</span><span class="r">−8.7%</span></div>
+    <div class="prow jw" role="row"><span>S&amp;P500</span><span>20回<small>67%</small></span><span class="g">+0.9%</span><span class="r">−9.2%</span></div>
+    <div class="prow jw" role="row"><span>NASDAQ</span><span>17回<small>57%</small></span><span class="g">+1.2%</span><span class="r">−9.5%</span></div>
+  </div>
+  <p class="cap jw">どの<wbr>指数も、<wbr>上がった<wbr>年の<wbr>方が<wbr>多く、<wbr>平均も<wbr>プラスでした。<br>一方、<wbr>2018年は<wbr>5つとも<wbr>1割前後下げています。<br>NASDAQの<wbr>平均は、<wbr>1999年の<wbr>＋22.0%が<wbr>押し上げている<wbr>面もあります。<br>※過去の<wbr>実績で、<wbr>今後も<wbr>同じになるとは<wbr>限りません。</p>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://media.monex.co.jp/articles/-/30614" target="_blank" rel="noopener">マネクリ（マネックス証券、12/1）</a>（日経平均・TOPIX・NYダウ・S&amp;P500）。NASDAQは<a href="https://fred.stlouisfed.org/series/NASDAQCOM" target="_blank" rel="noopener">セントルイス連銀FRED</a>の月末値から同じ方法で計算。日経平均はFREDの月末値でも一致を確認。</p></div></details>
+</section>
+
+<section id="recent">
+  <div class="sh"><h2 class="jw">12月の<wbr>直近の<wbr>動き</h2><small>12/1〜12/4</small><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span></div>
+  <p class="key">週の前半は上がり、<br>4日にAI関連への不安が再燃。<br>11月末とほぼ同じ水準です。</p>
+  <div class="bars" aria-label="12/1〜12/4の騰落率">
+    <h3 class="jw">11月末からの<wbr>騰落率<wbr>（12/4まで）</h3>
+    <div class="bar"><span>TOPIX</span><div class="track"><div class="fill up" style="width:81.4%"></div></div><b class="up">＋1.0%</b></div>
+    <div class="bar"><span>NYダウ</span><div class="track"><div class="fill" style="width:10.4%"></div></div><b>−0.1%</b></div>
+    <div class="bar"><span>日経平均</span><div class="track"><div class="fill" style="width:17.6%"></div></div><b>−0.2%</b></div>
+    <div class="bar"><span>S&amp;P500</span><div class="track"><div class="fill" style="width:54.3%"></div></div><b>−0.6%</b></div>
+    <div class="bar"><span>NASDAQ</span><div class="track"><div class="fill" style="width:100%"></div></div><b>−1.2%</b></div>
+    <p class="cap jw">12/4終値：日経平均 59,944円／TOPIX 3,916<br>NYダウ 50,760ドル／NASDAQ 24,186</p>
+  </div>
+  <div class="why">
+    <h3 class="jw"><i class="n">何が<wbr>起きた？</i><wbr>上昇の<wbr>後、<wbr>AI不安で<wbr>反落</h3>
+    <ul>
+      <li class="jw"><b>12/3</b> 米グーグルの<wbr>大型の<wbr>データ<wbr>センター投資の<wbr>発表などを<wbr>受け、<wbr>日経平均は<wbr>6日続けて<wbr>上昇し61,609円に</li>
+      <li class="jw"><b>12/4</b> 米オープンAIの<wbr>売上が<wbr>社内の<wbr>目標に<wbr>届いていないとの<wbr>報道で、<wbr>AI関連株に<wbr>売り。<wbr>日経平均は<span class="nw"><wbr>−1,665円<wbr>（−2.70%）</span>で<wbr>6万円を<wbr>割り込む</li>
+      <li class="jw"><b>12/4<wbr>（米国）</b> 11月の<wbr>雇用が<span class="nw"><wbr>−0.6万人</span>と、<wbr>増加の<wbr>予想に<wbr>反して<wbr>減少。<wbr>失業率は<wbr>4.0%に<wbr>低下。<wbr>NASDAQは<wbr>−2.4%</li>
+      <li class="jw">恐怖指数は<wbr>3日の<wbr>18.46から、<wbr>4日は<wbr>21台に<wbr>再び<wbr>上昇<wbr>（速報値）</li>
+    </ul>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.oanda.jp/lab-education/market_news/20261204_nikkei_60000_drop/" target="_blank" rel="noopener">OANDA（12/4）</a>、<a href="https://tbladvisory.com/20261203nk/" target="_blank" rel="noopener">世界一やさしい投資の学校（12/3）</a>、<a href="https://www.zaikei.co.jp/article/20261204/880650.html" target="_blank" rel="noopener">財経新聞（12/4）</a>、<a href="https://krmg.com/2026/12/04/how-major-us-stock-indexes-fared-friday-12-4-2026/" target="_blank" rel="noopener">AP通信（12/4）</a>、<a href="https://www.zaikei.co.jp/article/20261204/880692.html" target="_blank" rel="noopener">財経新聞（雇用統計）</a>、<a href="https://www.oanda.jp/lab-education/market_news/nfp-nov-2026-review/" target="_blank" rel="noopener">OANDA（12/5）</a>、<a href="https://fx.minkabu.jp/news/386329" target="_blank" rel="noopener">みんかぶ（12/5、恐怖指数）</a>、<a href="https://fred.stlouisfed.org/series/VIXCLS" target="_blank" rel="noopener">FRED</a></p></div></details>
+</section>
+
+<section id="rates">
+  <div class="sh"><h2 class="jw">金利と<wbr>為替</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span></div>
+  <p class="key">日米とも12月の利上げが<br>有力との見方です。<br>金利の「差」が為替を動かします。</p>
+  <div class="rates">
+    <div class="rate"><span class="k">米国の利上げ</span><span class="big">9割超</span><p class="jw">12月に<wbr>利上げするという<wbr>見方</p></div>
+    <div class="rate"><span class="k">日本（日銀）</span><span class="big">8割超</span><p class="jw">12月に<wbr>利上げするという<wbr>見方</p></div>
+    <div class="rate"><span class="k">米国の長期金利</span><span class="big">4.93%</span><p class="jw">10月末4.94%からほぼ<wbr>横ばい</p></div>
+    <div class="rate"><span class="k">ドル円の11月</span><span class="big">157〜160円</span><p class="jw">安値157.25円、<wbr>高値160.18円<wbr>（13日）</p></div>
+  </div>
+  <div class="why">
+    <h3 class="jw"><i class="n">数字</i>金利の<wbr>動き</h3>
+    <ul>
+      <li class="jw"><b>米国の<wbr>政策金利</b>：3.75〜4.00%。<br><span class="nw">12月8〜9日</span>の<wbr>会合で<span class="nw"><wbr>4.00〜4.25%</span>への<wbr>利上げが<wbr>有力との<wbr>見方。<br>11月の<wbr>雇用が<wbr>減った<wbr>後も、<wbr>見方はほぼ<wbr>変わっていません</li>
+      <li class="jw"><b>米国の<wbr>10年国債の<wbr>利回り</b>：<br>10月末4.94% → 11月末4.93%。<br>物価の<wbr>発表後の<wbr>13日に<wbr>5.15%まで<wbr>上昇。<br>その後は<wbr>株の<wbr>大きな<wbr>下げで、<wbr>安全とされる<wbr>国債が<wbr>買われ低下しました</li>
+      <li class="jw"><b>日銀の<wbr>政策金利</b>：1.25%程度。<br>30日の<wbr>講演で<wbr>植田総裁が、<wbr>次の<wbr>会合も<wbr>含めて<wbr>毎回<wbr>判断すると<wbr>発言。<br><span class="nw">12月17〜18日</span>の<wbr>会合で<wbr>1.50%への<wbr>利上げの<wbr>見方が<wbr>8割超に</li>
+      <li class="jw"><b>ドル円</b>：160円を<wbr>超える<wbr>円安では、<wbr>政府・日銀が<wbr>円を<wbr>買って<wbr>円安を<wbr>止める<wbr>「為替介入」への<wbr>警戒から、<wbr>上がりにくくなりました。<br>12月に<wbr>入り一時161円台に</li>
+    </ul>
+  </div>
+  <div class="fx">
+    <h3 class="jw">為替が<wbr>動くしくみ</h3>
+    <div class="chain jw"><span>米国の<br>物価</span><i>▶</i><span>米国の<br>金利</span><i>▶</i><span>日米の<br>金利差</span></div>
+    <div class="fxrow">
+      <div class="a">金利差が広がる<b>円安</b></div>
+      <div class="c">金利差が縮まる<b>円高</b></div>
+    </div>
+    <p class="mine jw">今月は<wbr>日米とも<wbr>利上げの<wbr>見方のため、<wbr>金利差は<wbr>大きくは<wbr>変わらないとの<wbr>見方も。<br>外国株の<wbr>投資信託など<wbr>外貨建ての<wbr>資産は、<wbr>円安なら<wbr>円での<wbr>金額が<wbr>増え、<wbr>円高なら<wbr>目減りします。</p>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：CME「FedWatch」（<a href="https://www.oanda.jp/lab-education/market_news/nfp-nov-2026-review/" target="_blank" rel="noopener">OANDA 12/5</a>、<a href="https://www.zaikei.co.jp/article/20261203/880237.html" target="_blank" rel="noopener">財経新聞 12/3</a>）、<a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED（米10年国債利回り）</a>、<a href="https://www.nri.com/jp/media/column/kiuchi/20261130_3.html" target="_blank" rel="noopener">野村総合研究所 木内登英氏（11/30）</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261130de83490" target="_blank" rel="noopener">NHK（11/30）</a>、<a href="https://www.gaitame.com/media/entry/2026/12/01/191335" target="_blank" rel="noopener">外為どっとコム（12/1）</a>、<a href="https://media.monex.co.jp/articles/-/30602" target="_blank" rel="noopener">マネクリ</a>、<a href="https://zai.diamond.jp/articles/-/500271" target="_blank" rel="noopener">ザイFX！（12/5）</a></p></div></details>
+</section>
+
+<section id="schedule">
+  <div class="sh"><h2 class="jw">今月の<wbr>予定</h2><small>主なものだけ</small><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></div>
+  <p class="key">日米の金利を決める会合と、<br>米国の物価の発表に注目です。</p>
+  <div class="tl" aria-label="これからの流れ">
+    <h3 class="jw">これからの<wbr>流れ</h3>
+    <div class="tlbar">
+      <div class="hot"><i></i><span class="m">9</span><small>米国の<br>金利の発表</small></div>
+      <div class="hot"><i></i><span class="m">10</span><small>米国の<br>物価</small></div>
+      <div><i></i><span class="m">14</span><small>日銀<br>短観</small></div>
+      <div class="hot"><i></i><span class="m">18</span><small>日銀の<br>決定</small></div>
+      <div><i></i><span class="m">25</span><small>米国市場<br>休場</small></div>
+    </div>
+  </div>
+  <div class="days">
+    <div class="day"><div class="d"><b>8</b><span>火</span></div><div class="ev jw"><span class="cty">日本</span>GDP<wbr>（7〜9月期・改定値）<small><wbr>日本の<wbr>景気の<wbr>通信簿の<wbr>見直し。<br>速報では<wbr>マイナスでした</small></div></div>
+    <div class="day hot"><div class="d"><b>9</b><span>水</span></div><div class="ev jw"><span class="cty">米国</span>金利の<wbr>発表<wbr>（FOMC）<span class="pill"><wbr>山場</span><small>米国の<wbr>金利を<wbr>決める<wbr>会合の<wbr>結果。<wbr>日本時間は<wbr>10日早朝。<br>来年の<wbr>利上げの<wbr>ペースの<wbr>手がかりにも</small></div></div>
+    <div class="day hot"><div class="d"><b>10</b><span>木</span></div><div class="ev jw"><span class="cty">米国</span>消費者物価<wbr>（CPI）<span class="pill"><wbr>山場</span><small>11月分の<wbr>物の<wbr>値段の<wbr>上がり方。<br>今後の<wbr>米国の<wbr>利上げの<wbr>判断材料です</small></div></div>
+    <div class="day"><div class="d"><b>14</b><span>月</span></div><div class="ev jw"><span class="cty">日本</span>日銀短観<small>企業に<wbr>景気の<wbr>実感を<wbr>聞く<wbr>調査。<br>日銀の<wbr>利上げの<wbr>判断にも<wbr>影響します</small></div></div>
+    <div class="day"><div class="d"><b>15</b><span>火</span></div><div class="ev jw"><span class="cty">米国</span>生産者物価<wbr>（PPI）<small><wbr>企業どうしの<wbr>取引での<wbr>値段。<br>消費者物価とあわせて<wbr>流れを<wbr>確かめます</small></div></div>
+    <div class="day"><div class="d"><b>18</b><span>金</span></div><div class="ev jw"><span class="cty">日本</span>消費者物価<wbr>（11月分）<small><wbr>日本の<wbr>物の<wbr>値段の<wbr>上がり方。<br>日銀の<wbr>決定と<wbr>同じ<wbr>日の<wbr>朝に<wbr>発表です</small></div></div>
+    <div class="day hot"><div class="d"><b>18</b><span>金</span></div><div class="ev jw"><span class="cty">日本</span>日銀の<wbr>金利の<wbr>決定<span class="pill">山場</span><small>17〜18日の<wbr>会合の<wbr>結果。<br>1.50%への<wbr>利上げが<wbr>有力との<wbr>見方です</small></div></div>
+    <div class="day"><div class="d"><b>25</b><span>金</span></div><div class="ev jw"><span class="cty">米国</span>市場は<wbr>休場<wbr>（クリスマス）<small><wbr>年末に<wbr>向けて、<br>取引が<wbr>少なくなる<wbr>時期に<wbr>入ります</small></div></div>
+  </div>
+  <p class="cap jw">米国の<wbr>発表は<wbr>現地の<wbr>日付です。<br>米国の<wbr>会合は<wbr>12月8〜9日、<wbr>日銀の<wbr>会合は<wbr>12月17〜18日です。</p>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.boj.or.jp/mopo/mpmsche_minu/index.htm" target="_blank" rel="noopener">日本銀行</a>（会合日程）、<a href="https://www.esri.cao.go.jp/jp/sna/kouhyou/kouhyou_top.html" target="_blank" rel="noopener">内閣府</a>（GDP）、<a href="https://www.e-stat.go.jp/release-calendar/statistics/00200573" target="_blank" rel="noopener">e-Stat</a>（消費者物価）、<a href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener">米労働統計局</a>（CPI・PPI）、<a href="https://www.oanda.jp/lab-education/market_news/weekly-usstocks-20261205/" target="_blank" rel="noopener">OANDA（12/5）</a>（FOMC）、<a href="https://www.gaitame.com/media/entry/2026/12/01/191335" target="_blank" rel="noopener">外為どっとコム（12/1）</a>（短観ほか）</p></div></details>
+</section>
+
+<section id="outlook">
+  <div class="sh"><h2 class="jw">今月の<wbr>見込み</h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V12M12 12L6 6M12 12l6-6M3 6h6V3M21 6h-6V3"/></svg></span></div>
+  <p class="key">日米の金利の決定と、<br>AI関連株の行方が<br>今月の流れを決めそうです。</p>
+  <div class="split">
+    <div class="fork">
+      <h3 class="jw"><span>9日<wbr>（米国）</span><wbr>米国の<wbr>金利の<wbr>発表</h3>
+      <p class="cap jw">利上げ自体は<wbr>予想どおりとの<wbr>見方。<br>焦点は<wbr>「来年も<wbr>続けて<wbr>上げるか」です。</p>
+      <div class="mx">
+        <div></div>
+        <div class="h g jw">慎重なら<small><wbr>追加の<wbr>利上げ↓</small></div>
+        <div class="h r jw">続ける<wbr>姿勢<small>追加の<wbr>利上げ↑</small></div>
+        <div class="lab">株</div>
+        <div class="c g"><b>▲追い風</b></div>
+        <div class="c r"><b>▼重し</b></div>
+        <div class="lab">為替</div>
+        <div class="c nv"><b>円高方向</b></div>
+        <div class="c nv"><b>円安方向</b></div>
+      </div>
+      <p class="cap jw">翌10日の<wbr>米国の<wbr>物価の<wbr>発表も、<wbr>同じ<wbr>見方を<wbr>強めるか<wbr>弱めるかの<wbr>材料です。</p>
+    </div>
+    <div class="fork">
+      <h3 class="jw"><span>18日</span>日銀の<wbr>決定</h3>
+      <div class="two">
+        <div class="nv jw"><b>利上げなら</b><wbr>予想どおりで、<br>日米の<wbr>金利差は<br>大きく<wbr>変わらない<br>との<wbr>見方</div>
+        <div class="nv jw"><b>見送りなら</b><wbr>予想外となり<br>円安方向との<wbr>見方。<br>為替介入への<br>警戒も</div>
+      </div>
+      <p class="cap jw">AI関連株の<wbr>混乱が<wbr>強まれば、<wbr>利上げが<wbr>見送られる<wbr>可能性も<wbr>指摘されています。</p>
+    </div>
+    <div class="fork">
+      <h3 class="jw"><span>月を<wbr>通して</span><wbr>AI関連<wbr>株</h3>
+      <div class="two">
+        <div class="g jw"><b>投資の<wbr>成果が<br>見えてくれば</b><wbr>AI関連株の<br>見直しが<wbr>進みやすい</div>
+        <div class="r jw"><b>採算への<wbr>不安が<br>続けば</b><wbr>値動きの<wbr>大きい<br>状態が<wbr>続きやすい</div>
+      </div>
+    </div>
+  </div>
+  <details class="fold fs"><summary class="jw">出典を<wbr>見る</summary><div class="fin"><p class="src">出典：<a href="https://www.gaitame.com/media/entry/2026/12/01/191335" target="_blank" rel="noopener">外為どっとコム（12/1）</a>、<a href="https://www.nri.com/jp/media/column/kiuchi/20261130_3.html" target="_blank" rel="noopener">野村総合研究所 木内登英氏（11/30）</a>、<a href="https://media.monex.co.jp/articles/-/30602" target="_blank" rel="noopener">マネクリ</a>、<a href="https://www.chase.com/personal/investments/learning-and-insights/article/november-2026-stock-market-recap" target="_blank" rel="noopener">Chase</a></p></div></details>
+</section>
+
+<div class="closing">
+  <h2 class="jw">長く<wbr>続ける<wbr>資産づくりでは</h2>
+  <p class="jw">値動きの<wbr>大きい<wbr>日が<wbr>続いています。<br>慌てて<wbr>動く<wbr>前に、<wbr>2つだけ<wbr>確かめてください。</p>
+  <div class="ask"><div class="jw">何のための<br>お金か<small><wbr>目的</small></div><div>いつ使う<br>お金か<small>時期</small></div></div>
+  <div class="yr">
+    <h3 class="jw">今年もあと<wbr>1か月</h3>
+    <p class="jw">今年できたことを<wbr>1つ<wbr>思い出して、<wbr>来年やってみたいことを<wbr>1つ<wbr>考えてみる。<br>年末はそんな<wbr>時間にぴったりです。</p>
+    <div class="ask"><div class="jw">今年<br>できたこと<small><wbr>1つ<wbr>思い出す</small></div><div class="jw">来年<br>やってみたいこと<small><wbr>1つ<wbr>考える</small></div></div>
+  </div>
+  <p class="jw">気になることがあれば、<wbr>お気軽にご連絡ください。</p>
+</div>
+
+<a class="totop" href="#top">▲ 目次へ</a>
+<footer>※各種報道・公表データ（2026年12月4日終値ほか）をもとに作成。数値は報道ベースで、株価の水準は端数切り捨て、変化率は小数第2位を四捨五入しています。情報提供を目的としたもので、特定の商品の勧誘や、将来の値動きを約束するものではありません。</footer>
+</div>
+<div class="prog" aria-hidden="true"><i></i></div>
+<script>
+(function(){
+  var d=document.documentElement,bar=document.querySelector('.prog i');
+  function p(){var h=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
+  addEventListener('scroll',p,{passive:true});addEventListener('resize',p);p();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('.summary .sumrow, .toc a, section > :not(.tiles):not(.days):not(.split):not(.evs), .tiles > *, .days > *, .split > *, .evs > *, .closing'));
+  d.classList.add('js');
+  els.forEach(function(e){e.classList.add('rv');});
+  var io=new IntersectionObserver(function(en){
+    var k=0;
+    en.forEach(function(x){
+      if(!x.isIntersecting)return;
+      x.target.style.transitionDelay=Math.min(k++,5)*80+'ms';
+      x.target.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  var reset=new IntersectionObserver(function(en){
+    en.forEach(function(x){
+      if(!x.isIntersecting&&x.boundingClientRect.top>=(x.rootBounds?x.rootBounds.bottom:innerHeight)){
+        x.target.style.transitionDelay='0ms';
+        x.target.classList.remove('in');
+      }
+    });
+  },{threshold:0});
+  els.forEach(function(e){io.observe(e);reset.observe(e);});
+})();
+</script>
+
+</body></html>
+
+</body></html>

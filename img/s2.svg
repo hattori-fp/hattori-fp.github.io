@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280"><rect width="480" height="280" fill="#E9EFEA"/><line x1="90" y1="222" x2="400" y2="222" stroke="#7FA893" stroke-width="3"/><rect x="120" y="180" width="40" height="40" rx="4" fill="#C9DDD1"/><rect x="180" y="150" width="40" height="70" rx="4" fill="#C9DDD1"/><rect x="240" y="120" width="40" height="100" rx="4" fill="#7FA893"/><rect x="300" y="85" width="40" height="135" rx="4" fill="#7FA893"/>
+<polyline points="130,170 190,145 250,115 320,70" fill="none" stroke="#D9A15B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="320,70 300,72 314,88" fill="#D9A15B"/>
+<ellipse cx="375" cy="216" rx="30" ry="9" fill="#D9A15B" stroke="#B9813D" stroke-width="2"/>
+<ellipse cx="375" cy="206" rx="30" ry="9" fill="#D9A15B" stroke="#B9813D" stroke-width="2"/>
+<path d="M375 197 C375 175 375 160 375 150" stroke="#2F5D4A" stroke-width="4" fill="none"/>
+<path d="M375 165 C355 160 345 145 348 132 C362 134 374 148 375 165Z" fill="#7FA893"/>
+<path d="M375 155 C392 150 402 136 400 122 C386 124 376 138 375 155Z" fill="#2F5D4A"/></svg>
