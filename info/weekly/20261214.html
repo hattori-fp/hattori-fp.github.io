@@ -51,6 +51,10 @@
 
 /* 自然な改行（文節で折り返す） */
 p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
+
+/* 今号のポイントの「先週」「今週」の札（2026-12-28） */
+.sumrow .pt{display:inline-block;font-size:14px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:5px;margin-right:6px;vertical-align:1px;background:#EEF2F8;color:var(--navy2);border:1px solid #C9D6EE;white-space:nowrap}
+.sumrow .pt.now{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 </style><script src="/a.js" defer></script></head><body>
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -412,10 +416,10 @@ footer{font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px solid 
     <div class="period jw"><span>ふり返り<b>12/7〜12/11</b></span><span>予定<b>12/14〜12/18</b></span></div>
   </div>
   <div class="summary">
-    <h2 class="jw">今週の<wbr>ポイント</h2>
-    <div class="sumrow"><i>1</i><div class="jw">日米とも<wbr>下落。<br>日経平均は<b class="n"><wbr>−4.0%</b>、<wbr>NYダウは<b class="n"><wbr>−3.5%</b>。<br>10日、<wbr>物価が<b>なお高い</b>ことに<br>目が<wbr>向き、<wbr>米国株が<wbr>約3%下げ、<br>翌11日の<wbr>日経平均は<b class="nw"><wbr>2,249円安</b></div></div>
-    <div class="sumrow"><i>2</i><div class="jw">米国は<wbr>9日に<b><wbr>0.25%の<wbr>利上げ</b>。<br>来年も<wbr>利上げが<wbr>続くとの<br>見方が<wbr>強まり、<br>投資家の<wbr>不安の<wbr>大きさを<wbr>表す<br>恐怖指数は<wbr>10日に<b class="n"><wbr>26台</b>へ<wbr>上昇</div></div>
-    <div class="sumrow"><i>3</i><div class="jw">今週の<wbr>山場は<b><wbr>18日の<wbr>日銀の<wbr>決定</b>。<br><span class="nw">1.50%への<wbr>利上げが</span><wbr>有力との<wbr>見方です</div></div>
+    <h2 class="jw">今号の<wbr>ポイント</h2>
+    <div class="sumrow"><i>1</i><div class="jw"><span class="pt">先週</span>日米とも<wbr>下落。<br>日経平均は<b class="n"><wbr>−4.0%</b>、<wbr>NYダウは<b class="n"><wbr>−3.5%</b>。<br>10日、<wbr>物価が<b>なお高い</b>ことに<br>目が<wbr>向き、<wbr>米国株が<wbr>約3%下げ、<br>翌11日の<wbr>日経平均は<b class="nw"><wbr>2,249円安</b></div></div>
+    <div class="sumrow"><i>2</i><div class="jw"><span class="pt">先週</span>米国は<wbr>9日に<b><wbr>0.25%の<wbr>利上げ</b>。<br>来年も<wbr>利上げが<wbr>続くとの<br>見方が<wbr>強まり、<br>投資家の<wbr>不安の<wbr>大きさを<wbr>表す<br>恐怖指数は<wbr>10日に<b class="n"><wbr>26台</b>へ<wbr>上昇</div></div>
+    <div class="sumrow"><i>3</i><div class="jw"><span class="pt now">今週</span>山場は<b><wbr>18日の<wbr>日銀の<wbr>決定</b>。<br><span class="nw">1.50%への<wbr>利上げが</span><wbr>有力との<wbr>見方です</div></div>
   </div>
   <nav class="toc" aria-label="目次">
     <a href="#week" class="jw">先週の<wbr>数字</a><a href="#events" class="jw">何が<wbr>起きた？</a><a href="#eco" class="jw">経済指標</a><a href="#rates" class="jw">金利と<wbr>為替</a><a href="#schedule" class="jw">今週の<wbr>予定</a><a href="#outlook" class="jw">今週の<wbr>見込み</a>

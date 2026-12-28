@@ -415,6 +415,10 @@ p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
 /* 過去の号の部品 */
 .hcell .k{font-size:14px}.step p{font-size:16px;line-height:1.7}.step h3{font-size:17px}.list,.why h4{font-size:16px}.hcell .v{font-size:20px}
 .vcol b{left:50%;right:auto;transform:translateX(-50%);background:#fff;padding:0 2px;margin-bottom:2px}
+
+/* 今号のポイントの「先週」「今週」の札（2026-12-28） */
+.sumrow .pt{display:inline-block;font-size:14px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:5px;margin-right:6px;vertical-align:1px;background:#EEF2F8;color:var(--navy2);border:1px solid #C9D6EE;white-space:nowrap}
+.sumrow .pt.now{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 </style><script src="/a.js" defer></script></head><body>
 
 <div class="wrap">
@@ -425,10 +429,10 @@ p.jw,.jw{word-break:keep-all;overflow-wrap:anywhere}
   <div class="period jw"><span>ふり返り<b>11/2〜11/6</b></span><span>予定<b>11/9〜11/13</b></span></div>
   </div>
   <div class="summary">
-    <h2 class="jw">今週の<wbr>ポイント</h2>
-    <div class="sumrow"><i>1</i><div class="jw">日経平均は<wbr>1週間で<b class="n"><wbr>−9.3%</b>。<br>金曜だけで<b class="n"><wbr>3,643円</b>下落</div></div>
-    <div class="sumrow"><i>2</i><div class="jw">原因は<b><wbr>AI株への<wbr>不安</b>と<br><b>利上げの<wbr>見方の<wbr>強まり</b>。<br>景気の<wbr>悪化ではないとの<wbr>見方</div></div>
-    <div class="sumrow"><i>3</i><div class="jw">今週の<wbr>山場は<b><wbr>10日<wbr>（火）</b>の<br>米国の<wbr>物価の<wbr>発表</div></div>
+    <h2 class="jw">今号の<wbr>ポイント</h2>
+    <div class="sumrow"><i>1</i><div class="jw"><span class="pt">先週</span>日経平均は<wbr>1週間で<b class="n"><wbr>−9.3%</b>。<br>金曜だけで<b class="n"><wbr>3,643円</b>下落</div></div>
+    <div class="sumrow"><i>2</i><div class="jw"><span class="pt">先週</span>原因は<b><wbr>AI株への<wbr>不安</b>と<br><b>利上げの<wbr>見方の<wbr>強まり</b>。<br>景気の<wbr>悪化ではないとの<wbr>見方</div></div>
+    <div class="sumrow"><i>3</i><div class="jw"><span class="pt now">今週</span>山場は<wbr><span class="nw"><b>10日（火）</b>の</span><br>米国の<wbr>物価の<wbr>発表</div></div>
   </div>
   <nav class="toc" aria-label="目次">
     <a href="#numbers" class="jw">先週の<wbr>数字</a><a href="#why" class="jw">何が<wbr>起きた？</a><a href="#history" class="jw">過去の<wbr>例</a><a href="#eco" class="jw">経済指標</a><a href="#rates" class="jw">金利と<wbr>為替</a><a href="#schedule" class="jw">今週の<wbr>予定</a><a href="#outlook" class="jw">今週の<wbr>見込み</a>
