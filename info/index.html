@@ -271,7 +271,6 @@ const openM=new Set();
 const drawI=()=>{
  const box=document.getElementById('items');
  const g=[];list.forEach(p=>{const x=pd(p.d);const k=`${x.getFullYear()}年${x.getMonth()+1}月`;let e=g.find(y=>y.k===k);if(!e)g.push(e={k,a:[]});e.a.push(p)});
- if(!openM.size&&g[0])openM.add(g[0].k);
  box.innerHTML=g.map(({k,a},i)=>{const [y,m]=k.match(/\d+/g);return `<details class="mon rv${i===0?' latest':''}" data-k="${k}"${openM.has(k)?' open':''}><summary><span class="cal" aria-hidden="true"><i>${y}</i><b>${m}</b><span>月</span></span><span class="tx"><strong>${k}の記事${i===0?'<em>最新</em>':''}</strong><small>${a.length}本</small></span>${chev}</summary><div class="items">${a.map(item).join('')}</div></details>`}).join('');
  box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?openM.add(d.dataset.k):openM.delete(d.dataset.k)}));
 };
