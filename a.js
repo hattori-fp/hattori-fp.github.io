@@ -22,7 +22,7 @@
   var fs=document.querySelectorAll('footer'),f=fs[fs.length-1],end=document.querySelector('p.src.end');
   if(f){
     var last=f.lastElementChild;
-    if(last&&last.tagName==='DIV'){p.style.margin='-16px 0 0';last.appendChild(p)}else f.appendChild(p);
+    if(last&&last.tagName==='DIV'){if(getComputedStyle(last).display==='flex')p.style.margin='-16px 0 0';last.appendChild(p)}else f.appendChild(p);
   }else if(end){p.className='src';end.insertAdjacentElement('afterend',p)}
   else (document.querySelector('.wrap,main')||document.body).appendChild(p);
   function alertBar(t){
