@@ -19,6 +19,8 @@
   var p=document.createElement('p');
   p.style.cssText='margin:12px 0 0;font-size:14px;line-height:1.8';
   p.innerHTML='このサイトでは、読まれている記事を知るためにGoogleアナリティクスを使っています。Cookieを使い、見たページなどの情報をGoogleに送りますが、お名前や連絡先は集めていません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Googleによる情報の使い方</a>';
+  // <html data-note="short"> のページは、短い説明文にする
+  if(document.documentElement.getAttribute('data-note')==='short')p.innerHTML='閲覧数を知るため、Googleアナリティクス（Cookie）を使っています。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;white-space:nowrap">くわしく見る</a>';
   var fs=document.querySelectorAll('footer'),f=fs[fs.length-1],end=document.querySelector('p.src.end');
   if(f){
     var last=f.lastElementChild;
