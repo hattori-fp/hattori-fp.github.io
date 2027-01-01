@@ -243,7 +243,7 @@ const POSTS=[
  {d:'2026-11-09',c:'market',t:'月間マーケット 11月号',s:'10月のふり返りと11月の見込み。物価の高止まりとAI投資への警戒',f:'monthly/202611.html',p:['10月の日経平均は−5.2%','11月最初の週は日経平均が1週間で−9.3%','山場は日米の物価の発表と25日のエヌビディア決算']},
  {d:'2026-11-07',c:'extra',t:'米国株マーケット情報 11月第1週',h:'<span class="nw">米国株マーケット</span><span class="nw">情報</span> <span class="nw">11月第1週</span>',s:'11/5の米国株の急落の理由と、6日の反発・雇用統計・今後の注目点',f:'extra/20261107.html'},
 ];
-const CAT={weekly:['週間マーケット','weekly','週間'],market:['月間マーケット','','月間'],info:['お金の情報','info','お金'],extra:['臨時レポート','extra','臨時']};
+const CAT={weekly:['週間マーケット','weekly','週間'],market:['月間マーケット','','月間'],info:['暮らしのお金','info','暮らし'],extra:['臨時レポート','extra','臨時']};
 const WD='日月火水木金土';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
